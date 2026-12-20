@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Facture impayée : calcul des pénalités de retard 2027 et lettre de relance gratuite</title>
+<meta name="description" content="Calculez en 10 secondes les pénalités de retard et l'indemnité de 40 € dues sur une facture impayée entre professionnels, puis générez la lettre de relance ou la mise en demeure. Gratuit, sans inscription.">
+<link rel="canonical" href="https://ple07.github.io/factures-impayees/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ple07.github.io/factures-impayees/">
+<meta property="og:title" content="Facture impayée : calculez vos pénalités de retard et générez votre lettre de relance">
+<meta property="og:description" content="Outil gratuit : pénalités de retard (taux BCE + 10 points), indemnité de 40 €, lettre de relance ou mise en demeure prête à envoyer.">
+<meta name="robots" content="index,follow">
+<style>
+:root{--ink:#111;--mut:#555;--acc:#e0301e;--ok:#1a7f4b;--bg:#fafafa;--card:#fff;--line:#e3e3e3}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+header{background:#111;color:#fff;padding:36px 20px 30px}header .w{max-width:920px;margin:auto}
+h1{font-size:clamp(1.6rem,4vw,2.4rem);margin:0 0 8px;line-height:1.15}h1 em{color:#ff5a45;font-style:normal}
+header p{margin:0;color:#ccc;max-width:680px}
+main{max-width:920px;margin:auto;padding:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;margin:18px 0}
+h2{margin:0 0 12px;font-size:1.3rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:block;font-size:.85rem;color:var(--mut);margin-bottom:4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit;background:#fff}
+textarea{min-height:300px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem}
+button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer}
+button.sec{background:#222}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.kpi{background:#f4f4f4;border-radius:10px;padding:12px}.kpi b{display:block;font-size:1.35rem}.kpi.tot{background:#111;color:#fff}
+.small{font-size:.82rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left}
+.cta{background:#111;color:#fff}.cta a{color:#fff}.cta .btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;padding:12px 18px;border-radius:8px;font-weight:700;margin-top:8px}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600}
+footer{max-width:920px;margin:auto;padding:20px;font-size:.8rem;color:var(--mut)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Quel est le taux des pénalités de retard en 2027 ?","acceptedAnswer":{"@type":"Answer","text":"Sauf taux prévu dans vos conditions générales, le Code de commerce retient le taux de refinancement de la BCE en vigueur au 1er janvier (pour le 1er semestre) ou au 1er juillet (pour le 2nd semestre), majoré de 10 points. Au 1er semestre 2027, ce taux est de 2,90 % + 10 points, soit 12,90 %. Le taux ne peut pas être inférieur à 3 fois le taux d'intérêt légal."}},
+{"@type":"Question","name":"L'indemnité de 40 € est-elle due pour chaque facture ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Entre professionnels, une indemnité forfaitaire de 40 € pour frais de recouvrement est due pour chaque facture payée en retard, une seule fois par facture, en plus des pénalités (articles L441-10 et D441-5 du Code de commerce)."}},
+{"@type":"Question","name":"Faut-il une mise en demeure pour réclamer les pénalités ?","acceptedAnswer":{"@type":"Answer","text":"Non. Entre professionnels, les pénalités de retard sont dues dès le lendemain de la date d'échéance, sans rappel ni mise en demeure. La mise en demeure reste utile avant une procédure, comme l'injonction de payer."}}
+]}
+</script>
+</head>
+<body>
+<header><div class="w">
+<h1>Ton client paie en retard ? <em>Calcule ce qu'il te doit</em> et envoie la bonne lettre.</h1>
+<p>Calculateur des pénalités de retard et de l'indemnité de 40 € entre professionnels, puis lettre de relance ou mise en demeure prête à envoyer. Gratuit, sans inscription : tout reste dans ton navigateur.</p>
+</div></header>
+<main>
+
+<section class="card" id="calcul">
+<h2>1. Calcul des pénalités de retard</h2>
+<div class="grid">
+<div><label for="mt">Montant TTC de la facture (€)</label><input id="mt" type="number" min="0" step="0.01" value="1200"></div>
+<div><label for="ech">Date d'échéance</label><input id="ech" type="date"></div>
+<div><label for="pay">Date de paiement (ou aujourd'hui)</label><input id="pay" type="date"></div>
+<div><label for="mode">Taux appliqué</label><select id="mode"><option value="legal">Taux légal par défaut (BCE + 10 points)</option><option value="perso">Taux prévu dans mes CGV</option></select></div>
+<div id="persoBox" style="display:none"><label for="tx">Taux annuel de mes CGV (%)</label><input id="tx" type="number" step="0.01" value="12"></div>
+<div><label for="nbf">Nombre de factures concernées</label><input id="nbf" type="number" min="1" value="1"></div>
+</div>
+<div class="res">
+<div class="kpi">Jours de retard<b id="rj">–</b></div>
+<div class="kpi">Pénalités<b id="rp">–</b></div>
+<div class="kpi">Indemnité forfaitaire<b id="ri">–</b></div>
+<div class="kpi tot">Total réclamable<b id="rt">–</b></div>
+</div>
+<p class="small" id="rdet"></p>
+<details><summary>Taux utilisés (BCE + 10 points)</summary>
+<table><thead><tr><th>Période</th><th>Taux BCE de référence</th><th>Taux des pénalités</th></tr></thead><tbody id="tab"></tbody></table>
+<p class="small">Taux de refinancement de la BCE en vigueur au 1er janvier ou au 1er juillet de chaque semestre. Le taux ne peut pas être inférieur à 3 fois le taux d'intérêt légal. Sources : <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F23211">service-public.gouv.fr (fiche F23211)</a>, Banque de France.</p>
+</details>
+</section>
+
+<section class="card" id="lettre">
+<h2>2. Lettre de relance prête à envoyer</h2>
+<div class="grid">
+<div><label for="typ">Type de courrier</label><select id="typ"><option value="1">1re relance (courtoise)</option><option value="2">2e relance (ferme)</option><option value="3">Mise en demeure</option></select></div>
+<div><label for="moi">Ton entreprise</label><input id="moi" placeholder="Dupont Rénovation"></div>
+<div><label for="cli">Ton client</label><input id="cli" placeholder="SARL Martin"></div>
+<div><label for="num">N° de facture</label><input id="num" placeholder="F-2026-118"></div>
+<div><label for="dfac">Date de la facture</label><input id="dfac" type="date"></div>
+<div><label for="sig">Signataire</label><input id="sig" placeholder="Jean Dupont, gérant"></div>
+</div>
+<p class="small">Le montant, l'échéance et les pénalités viennent du calculateur ci-dessus.</p>
+<textarea id="txt" aria-label="Texte de la lettre"></textarea>
+<div class="row"><button id="cp">Copier le texte</button><button class="sec" id="ml">Ouvrir dans ma messagerie</button></div>
+<p class="small">Modèle fourni à titre d'information, à adapter à ta situation. Pour une mise en demeure, l'envoi en recommandé avec accusé de réception est conseillé.</p>
+</section>
+
+<section class="card cta">
+<h2>Marre de relancer à la main ?</h2>
+<p>J'installe chez toi un système qui envoie ces relances tout seul, par e-mail et SMS, au bon moment (J-3, J+1, J+7, J+15) et qui s'arrête dès que le client paie. Installé en une semaine, dans tes propres outils. Zéro appel, zéro oubli.</p>
+<p><b>490 € une fois</b>, puis suivi facultatif à 29 €/mois. Pour les 2 premières entreprises : -40 %.</p>
+<a class="btn" href="https://comeup.com/fr/service/571195/automatiser-les-relances-de-vos-factures-impayees-par-email-et-sms" rel="noopener">Voir l'offre</a>
+<p class="small" style="color:#bbb">Par Léopold Alzieu, étudiant en DCG (comptabilité et gestion) et automatisation n8n + IA.</p>
+</section>
+
+<section class="card" id="faq">
+<h2>Questions fréquentes</h2>
+<details><summary>Quel est le taux des pénalités de retard en 2027 ?</summary><p>Sauf taux prévu dans tes CGV, c'est le taux de refinancement de la BCE au 1er janvier (1er semestre) ou au 1er juillet (2nd semestre), majoré de 10 points. Au 1er semestre 2027 : 2,90 % + 10 = <b>12,90 %</b>. Le taux ne peut jamais être inférieur à 3 fois le taux d'intérêt légal.</p></details>
+<details><summary>L'indemnité de 40 € est-elle due pour chaque facture ?</summary><p>Oui, 40 € par facture payée en retard, une seule fois par facture, en plus des pénalités. Si tes frais réels de recouvrement sont plus élevés, tu peux demander plus sur justificatifs.</p></details>
+<details><summary>Faut-il une mise en demeure pour réclamer les pénalités ?</summary><p>Non : entre professionnels, elles courent dès le lendemain de l'échéance, sans rappel. La mise en demeure sert surtout avant une injonction de payer.</p></details>
+<details><summary>Et si mon client est un particulier ?</summary><p>Les règles ne sont pas les mêmes : pas d'indemnité de 40 €, et les intérêts de retard suivent le taux d'intérêt légal après mise en demeure. Ce calculateur vise les factures entre professionnels.</p></details>
+<details><summary>Quel délai de paiement maximum entre entreprises ?</summary><p>30 jours après la prestation par défaut. Les parties peuvent convenir de 60 jours après la date de facture, ou 45 jours fin de mois, sans abus.</p></details>
+</section>
+</main>
+<footer>
+<p><b>Mentions légales.</b> Éditeur : Léopold Alzieu EI, SIRET 131 783 870 00010, <span id="adr">adresse de l'établissement consultable sur l'<a href="https://annuaire-entreprises.data.gouv.fr/etablissement/13178387000010" rel="noopener">Annuaire des entreprises</a></span>. Hébergeur : GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Aucune donnée saisie n'est envoyée ni conservée : tous les calculs se font dans ton navigateur. Aucun cookie. Informations générales, ne remplacent pas un conseil juridique.</p>
+</footer>
+<script>
+// Taux BCE (opérations principales de refinancement) au 1er janvier / 1er juillet
+const R=[["2024-01-01",4.50],["2024-07-01",4.25],["2025-01-01",3.15],["2025-07-01",2.15],["2026-01-01",2.15],["2026-07-01",2.40],["2027-01-01",2.90]];
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'}),fd=s=>s?new Date(s+"T12:00:00").toLocaleDateString('fr-FR'):'…';
+const iso=d=>d.toISOString().slice(0,10);
+function rateFor(d){let r=null;for(const [s,v] of R){if(d>=s)r=v}return r===null?null:r+10}
+function lastKnownWarn(d){return d>="2027-07-01"}
+const today=new Date();$('pay').value=iso(today);const e=new Date(today);e.setDate(e.getDate()-45);$('ech').value=iso(e);const f=new Date(e);f.setDate(f.getDate()-30);$('dfac').value=iso(f);
+$('tab').innerHTML=R.map(([s,v])=>`<tr><td>${s.slice(5)==="01-01"?"1er semestre":"2nd semestre"} ${s.slice(0,4)}</td><td>${v.toFixed(2).replace('.',',')} %</td><td><b>${(v+10).toFixed(2).replace('.',',')} %</b></td></tr>`).join('');
+let calc={};
+function compute(){
+ $('persoBox').style.display=$('mode').value==='perso'?'block':'none';
+ const mt=parseFloat($('mt').value)||0,ech=$('ech').value,pay=$('pay').value,nb=Math.max(1,parseInt($('nbf').value)||1);
+ if(!ech||!pay){return}
+ let d=new Date(ech+"T12:00:00"),end=new Date(pay+"T12:00:00"),days=0,pen=0,warn=false,early=false;
+ while(true){d.setDate(d.getDate()+1);if(d>end)break;days++;const s=iso(d);
+  let r=$('mode').value==='perso'?parseFloat($('tx').value)||0:rateFor(s);
+  if(r===null){r=rateFor("2024-01-01");early=true} if(lastKnownWarn(s))warn=true;
+  pen+=mt*r/100/365;}
+ const ind=days>0?40*nb:0;calc={mt,days,pen,ind,tot:mt+pen+ind,ech,pay};
+ $('rj').textContent=days;$('rp').textContent=fmt(pen);$('ri').textContent=fmt(ind);$('rt').textContent=fmt(mt+pen+ind);
+ $('rdet').textContent=days>0?`Facture de ${fmt(mt)} échue le ${fd(ech)} : ${days} jours de retard au ${fd(pay)}. Total = principal ${fmt(mt)} + pénalités ${fmt(pen)} + indemnité ${fmt(ind)}.`+(warn?" Attention : le taux après juin 2027 n'est pas encore connu, le dernier taux connu est utilisé.":"")+(early?" Avant 2024, le taux 2024 est utilisé par défaut.":""):"Pas de retard à cette date.";
+ letter();}
+function letter(){
+ const t=$('typ').value,moi=$('moi').value||'[Ton entreprise]',cli=$('cli').value||'[Client]',num=$('num').value||'[n° de facture]',sig=$('sig').value||'[Nom, fonction]',c=calc;
+ const base=`Facture n° ${num} du ${fd($('dfac').value)}, d'un montant de ${fmt(c.mt||0)} TTC, échue le ${fd(c.ech)}.`;
+ const pen=`À ce jour (${c.days||0} jours de retard), s'ajoutent les pénalités de retard prévues à l'article L441-10 du Code de commerce, soit ${fmt(c.pen||0)}, ainsi que l'indemnité forfaitaire pour frais de recouvrement de ${fmt(c.ind||0)} (article D441-5).`;
+ let o;
+ if(t==='1')o=`Objet : rappel – ${base}\n\nBonjour,\n\nSauf erreur de notre part, nous n'avons pas encore reçu le règlement de la facture suivante :\n${base}\n\nIl s'agit peut-être d'un simple oubli. Pourriez-vous procéder au règlement dans les meilleurs délais ? Si le paiement a été effectué entre-temps, merci de ne pas tenir compte de ce message.\n\nNous restons à votre disposition pour toute question.\n\nCordialement,\n${sig}\n${moi}`;
+ else if(t==='2')o=`Objet : 2e relance – facture impayée n° ${num}\n\nBonjour,\n\nMalgré notre précédent rappel, la facture suivante reste impayée :\n${base}\n\n${pen}\n\nNous vous demandons de régler la somme de ${fmt(c.tot||0)} sous 8 jours. Sans règlement dans ce délai, nous serons contraints d'engager une procédure de recouvrement.\n\nCordialement,\n${sig}\n${moi}`;
+ else o=`${moi}\n\nÀ l'attention de ${cli}\nLettre recommandée avec accusé de réception\n\nObjet : MISE EN DEMEURE DE PAYER – facture n° ${num}\n\nMadame, Monsieur,\n\nMalgré nos relances, la facture suivante demeure impayée :\n${base}\n\n${pen}\n\nPar la présente, nous vous mettons en demeure de nous régler la somme totale de ${fmt(c.tot||0)} dans un délai de 8 jours à compter de la réception de ce courrier.\n\nÀ défaut de paiement dans ce délai, nous saisirons la juridiction compétente, notamment par voie d'injonction de payer, sans autre avis.\n\nVeuillez agréer, Madame, Monsieur, nos salutations distinguées.\n\n${sig}\n${moi}`;
+ $('txt').value=o;}
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',compute));
+$('cp').onclick=()=>{navigator.clipboard.writeText($('txt').value);$('cp').textContent='Copié ✓';setTimeout(()=>$('cp').textContent='Copier le texte',1500)};
+$('ml').onclick=()=>{const v=$('txt').value,i=v.indexOf('\n');location.href='mailto:?subject='+encodeURIComponent(v.slice(0,i).replace(/^Objet : /,''))+'&body='+encodeURIComponent(v.slice(i+1).trim())};
+compute();
+</script>
+</body>
+</html>
