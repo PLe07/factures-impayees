@@ -34,6 +34,28 @@ table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border-bottom:1p
 details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600}
 footer{max-width:920px;margin:auto;padding:20px;font-size:.8rem;color:var(--mut)}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+/* micro-interactions */
+button,.btn{transition:transform .18s cubic-bezier(.34,1.56,.64,1),background-color .2s}
+button:active,.btn:active{transform:scale(.95,.92)}
+.seg{position:relative;display:flex;background:#f1f1f1;border-radius:10px;padding:4px;gap:0}
+.seg button{position:relative;z-index:1;flex:1;background:transparent;color:#333;padding:9px 8px;font-size:.9rem;white-space:nowrap}
+.seg button[aria-checked=true]{color:#fff}
+.seg .ind{position:absolute;top:4px;bottom:4px;left:4px;right:66%;background:var(--acc);border-radius:7px;transition:left .28s cubic-bezier(.3,.7,.2,1),right .28s cubic-bezier(.3,.7,.2,1)}
+.kpi b{position:relative;overflow:hidden}
+.kpi b.sw{animation:rise .45s ease-out}
+.kpi b.sw::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.75) 50%,transparent 80%);transform:translateX(-100%);animation:sweep .5s ease-out}
+.kpi.tot b.sw::after{background:linear-gradient(100deg,transparent 20%,rgba(255,90,69,.55) 50%,transparent 80%)}
+@keyframes sweep{to{transform:translateX(100%)}}
+@keyframes rise{from{opacity:.35;transform:translateY(5px)}}
+#cp{position:relative;overflow:hidden;min-width:150px}
+#cp::before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.28)}
+#cp.busy::before{animation:fill .45s ease-in-out forwards}
+#cp.ok{background:var(--ok)}
+@keyframes fill{to{width:100%}}
+.cta .btn{will-change:transform}.cta .btn span{display:inline-block;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+details[open]>:not(summary){animation:drop .26s ease-out;transform-origin:top left}
+@keyframes drop{from{opacity:0;transform:translateY(-6px) scaleY(.96)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -76,7 +98,7 @@ footer{max-width:920px;margin:auto;padding:20px;font-size:.8rem;color:var(--mut)
 <section class="card" id="lettre">
 <h2>2. Lettre de relance prête à envoyer</h2>
 <div class="grid">
-<div><label for="typ">Type de courrier</label><select id="typ"><option value="1">1re relance (courtoise)</option><option value="2">2e relance (ferme)</option><option value="3">Mise en demeure</option></select></div>
+<div style="grid-column:1/-1"><label id="typl">Type de courrier</label><div class="seg" role="radiogroup" aria-labelledby="typl"><span class="ind"></span><button type="button" role="radio" data-v="1" aria-checked="true">1re relance</button><button type="button" role="radio" data-v="2" aria-checked="false">2e relance</button><button type="button" role="radio" data-v="3" aria-checked="false">Mise en demeure</button></div><select id="typ" hidden><option value="1">1re relance (courtoise)</option><option value="2">2e relance (ferme)</option><option value="3">Mise en demeure</option></select></div>
 <div><label for="moi">Ton entreprise</label><input id="moi" placeholder="Dupont Rénovation"></div>
 <div><label for="cli">Ton client</label><input id="cli" placeholder="SARL Martin"></div>
 <div><label for="num">N° de facture</label><input id="num" placeholder="F-2026-118"></div>
@@ -93,7 +115,7 @@ footer{max-width:920px;margin:auto;padding:20px;font-size:.8rem;color:var(--mut)
 <h2>Marre de relancer à la main ?</h2>
 <p>J'installe chez toi un système qui envoie ces relances tout seul, par e-mail et SMS, au bon moment (J-3, J+1, J+7, J+15) et qui s'arrête dès que le client paie. Installé en une semaine, dans tes propres outils. Zéro appel, zéro oubli.</p>
 <p><b>490 € une fois</b>, puis suivi facultatif à 29 €/mois. Pour les 2 premières entreprises : -40 %.</p>
-<a class="btn" href="https://comeup.com/fr/service/571195/automatiser-les-relances-de-vos-factures-impayees-par-email-et-sms" rel="noopener">Voir l'offre</a>
+<a class="btn" href="https://comeup.com/fr/service/571195/automatiser-les-relances-de-vos-factures-impayees-par-email-et-sms" rel="noopener"><span>Voir l'offre</span></a>
 <p class="small" style="color:#bbb">Par Léopold Alzieu, étudiant en DCG (comptabilité et gestion) et automatisation n8n + IA.</p>
 </section>
 
@@ -119,6 +141,7 @@ function lastKnownWarn(d){return d>="2027-07-01"}
 const today=new Date();$('pay').value=iso(today);const e=new Date(today);e.setDate(e.getDate()-45);$('ech').value=iso(e);const f=new Date(e);f.setDate(f.getDate()-30);$('dfac').value=iso(f);
 $('tab').innerHTML=R.map(([s,v])=>`<tr><td>${s.slice(5)==="01-01"?"1er semestre":"2nd semestre"} ${s.slice(0,4)}</td><td>${v.toFixed(2).replace('.',',')} %</td><td><b>${(v+10).toFixed(2).replace('.',',')} %</b></td></tr>`).join('');
 let calc={};
+function setK(id,v){const el=$(id);if(el.textContent===v)return;el.textContent=v;el.classList.remove('sw');void el.offsetWidth;el.classList.add('sw')}
 function compute(){
  $('persoBox').style.display=$('mode').value==='perso'?'block':'none';
  const mt=parseFloat($('mt').value)||0,ech=$('ech').value,pay=$('pay').value,nb=Math.max(1,parseInt($('nbf').value)||1);
@@ -129,7 +152,7 @@ function compute(){
   if(r===null){r=rateFor("2024-01-01");early=true} if(lastKnownWarn(s))warn=true;
   pen+=mt*r/100/365;}
  const ind=days>0?40*nb:0;calc={mt,days,pen,ind,tot:mt+pen+ind,ech,pay};
- $('rj').textContent=days;$('rp').textContent=fmt(pen);$('ri').textContent=fmt(ind);$('rt').textContent=fmt(mt+pen+ind);
+ setK('rj',String(days));setK('rp',fmt(pen));setK('ri',fmt(ind));setK('rt',fmt(mt+pen+ind));
  $('rdet').textContent=days>0?`Facture de ${fmt(mt)} échue le ${fd(ech)} : ${days} jours de retard au ${fd(pay)}. Total = principal ${fmt(mt)} + pénalités ${fmt(pen)} + indemnité ${fmt(ind)}.`+(warn?" Attention : le taux après juin 2027 n'est pas encore connu, le dernier taux connu est utilisé.":"")+(early?" Avant 2024, le taux 2024 est utilisé par défaut.":""):"Pas de retard à cette date.";
  letter();}
 function letter(){
@@ -142,7 +165,15 @@ function letter(){
  else o=`${moi}\n\nÀ l'attention de ${cli}\nLettre recommandée avec accusé de réception\n\nObjet : MISE EN DEMEURE DE PAYER – facture n° ${num}\n\nMadame, Monsieur,\n\nMalgré nos relances, la facture suivante demeure impayée :\n${base}\n\n${pen}\n\nPar la présente, nous vous mettons en demeure de nous régler la somme totale de ${fmt(c.tot||0)} dans un délai de 8 jours à compter de la réception de ce courrier.\n\nÀ défaut de paiement dans ce délai, nous saisirons la juridiction compétente, notamment par voie d'injonction de payer, sans autre avis.\n\nVeuillez agréer, Madame, Monsieur, nos salutations distinguées.\n\n${sig}\n${moi}`;
  $('txt').value=o;}
 document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',compute));
-$('cp').onclick=()=>{navigator.clipboard.writeText($('txt').value);$('cp').textContent='Copié ✓';setTimeout(()=>$('cp').textContent='Copier le texte',1500)};
+let cpT;$('cp').onclick=()=>{const b=$('cp');clearTimeout(cpT);if(navigator.clipboard)navigator.clipboard.writeText($('txt').value);else{$('txt').select();document.execCommand('copy')}b.classList.remove('ok','busy');void b.offsetWidth;b.classList.add('busy');cpT=setTimeout(()=>{b.classList.remove('busy');b.classList.add('ok');b.textContent='Copié ✓';cpT=setTimeout(()=>{b.classList.remove('ok');b.textContent='Copier le texte'},1600)},450)};
+// onglets glissants : l'avant part en premier, l'arrière rattrape
+const seg=document.querySelector('.seg'),ind=seg.querySelector('.ind'),sb=[...seg.querySelectorAll('button')];let cur=0;
+function place(i,anim){const b=sb[i],W=seg.clientWidth,l=b.offsetLeft,r=W-(b.offsetLeft+b.offsetWidth);if(anim){const right=i>cur;ind.style.transitionDelay=right?'.07s,0s':'0s,.07s'}else ind.style.transition='none';ind.style.left=l+'px';ind.style.right=r+'px';if(!anim){void ind.offsetWidth;ind.style.transition=''}cur=i}
+sb.forEach((b,i)=>b.onclick=()=>{sb.forEach(x=>x.setAttribute('aria-checked',x===b));place(i,true);$('typ').value=b.dataset.v;letter()});
+seg.addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const n=(cur+(e.key==='ArrowRight'?1:sb.length-1))%sb.length;sb[n].focus();sb[n].click()});
+addEventListener('resize',()=>place(cur,false));place(0,false);
+// bouton magnétique : il se penche vers la souris, le texte aussi
+const mag=document.querySelector('.cta .btn');if(window.matchMedia&&matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const zone=mag.closest('.cta');zone.addEventListener('mousemove',e=>{const r=mag.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy);if(d>160){mag.style.transform='';mag.firstChild.style.transform='';return}mag.style.transition='transform .15s ease-out';mag.style.transform=`translate(${dx*.22}px,${dy*.3}px)`;mag.firstChild.style.transform=`translate(${dx*.1}px,${dy*.12}px)`});zone.addEventListener('mouseleave',()=>{mag.style.transition='';mag.style.transform='';mag.firstChild.style.transform=''})}
 $('ml').onclick=()=>{const v=$('txt').value,i=v.indexOf('\n');location.href='mailto:?subject='+encodeURIComponent(v.slice(0,i).replace(/^Objet : /,''))+'&body='+encodeURIComponent(v.slice(i+1).trim())};
 compute();
 </script>
