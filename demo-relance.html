@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Démo : une facture impayée se relance toute seule, en 20 secondes</title>
+<meta name="description" content="Tape un nom de client et un montant : regarde les relances partir par e-mail et SMS au bon moment, puis s'arrêter dès que la facture est payée.">
+<link rel="canonical" href="https://ple07.github.io/factures-impayees/demo-relance.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ple07.github.io/factures-impayees/demo-relance.html">
+<meta property="og:title" content="Une facture impayée se relance toute seule">
+<meta property="og:description" content="La démo en 20 secondes : les rappels partent, le client paie, tout s'arrête.">
+<meta property="og:image" content="https://ple07.github.io/factures-impayees/img/partage.jpg">
+<link rel="icon" href="img/tchac-32.png">
+<link rel="stylesheet" href="site.css">
+<style>
+.scene{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:28px;align-items:start}
+.facture{position:relative;border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#fff;overflow:hidden}
+.facture .haut{display:flex;justify-content:space-between;gap:12px;color:var(--mut);font-size:.9rem}.facture .mt{font-size:2.3rem;font-weight:740;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:8px 0 0}
+.tampon{position:absolute;right:16px;bottom:14px;border:3px solid;border-radius:8px;padding:4px 12px;font-weight:800;letter-spacing:.04em;transform:rotate(-6deg);opacity:0}
+.tampon.att{color:#8a5a00;opacity:1}.tampon.ret{color:#c8102e;opacity:1;animation:tchac .28s cubic-bezier(.2,.9,.3,1.2)}.tampon.pay{color:var(--ok);opacity:1;animation:tchac .28s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes tchac{from{transform:rotate(-6deg) scale(1.9);opacity:0}}
+.jour{display:flex;align-items:baseline;gap:12px;margin:22px 0 10px}.jour b{font-size:1.5rem;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.frise{position:relative;height:58px;margin:0 10px}.frise .rail{position:absolute;left:0;right:0;top:10px;height:6px;border-radius:3px;background:#e4e1ee}.frise .fait{position:absolute;left:0;top:10px;height:6px;border-radius:3px;background:var(--tete);width:0}
+.frise .p{position:absolute;top:3px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#fff;border:4px solid #c9c6d8;transition:border-color .2s,background-color .2s}.frise .p.ok{border-color:var(--acc);background:var(--acc)}.frise .p.non{border-color:#e4e1ee}
+.frise .p span{position:absolute;top:24px;left:50%;transform:translateX(-50%);font-size:.84rem;white-space:nowrap;color:var(--mut)}
+.jnl{list-style:none;margin:18px 0 0;padding:0;min-height:176px}.jnl li{display:grid;grid-template-columns:56px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:.96rem;animation:entre .3s ease-out}.jnl li b{font-variant-numeric:tabular-nums}
+.tel{width:296px;height:548px;border-radius:44px;background:#0e0d20;padding:11px;box-shadow:0 18px 50px rgba(23,21,46,.28);margin:auto}
+.ecran{height:100%;border-radius:34px;padding:16px 12px;background:linear-gradient(170deg,#ff9d7a 0,#a04ea6 46%,#322f8f 100%);overflow:hidden;display:flex;flex-direction:column;gap:8px}
+.ecran .h{text-align:center;color:#fff;font-weight:640;font-size:2.9rem;letter-spacing:-.03em;line-height:1;margin:12px 0 2px}.ecran .d{text-align:center;color:#fff;font-size:.86rem;margin-bottom:10px}
+.n{background:rgba(255,255,255,.95);border-radius:18px;padding:11px 13px;font-size:.86rem;line-height:1.38;color:#17152e;animation:entre .38s cubic-bezier(.2,.9,.3,1.15)}.n i{font-style:normal;display:flex;justify-content:space-between;font-size:.76rem;color:#5b5872;margin-bottom:2px}.n b{display:block}
+.n.moi{background:#22c36b;color:#06281a;margin-left:34px}.n.moi i{color:#0b4a2a}
+@keyframes entre{from{transform:translateY(-14px) scale(.96);opacity:0}}
+@media(max-width:780px){.scene{display:flex;flex-direction:column;gap:0;align-items:stretch}.scene>div:first-child{display:contents}.tel{order:1;margin:14px auto 0;height:430px}.jnl{order:2;min-height:0}.facture .haut{flex-direction:column;gap:0}.tampon{top:14px;bottom:auto;right:14px;font-size:.86rem}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<nav aria-label="Outils"><a href="./">Pénalités de retard</a><a href="cout-paperasse.html">Coût de la paperasse</a><a href="verifier-facture.html">Vérifier ma facture</a><a href="demo-relance.html" aria-current="page">Voir une relance</a></nav>
+<div class="hero"><div class="t">
+<h1>Regarde une facture <em>se relancer toute seule</em></h1>
+<p>Une fausse facture, un faux client, vingt secondes. Tu vois aussi ce que ton client reçoit sur son téléphone.</p>
+</div><img src="img/tchac-fete.webp" width="437" height="430" alt=""></div>
+</div></header>
+<main class="w">
+
+<section class="card">
+<div class="grid">
+<div><label for="nom">Ton client</label><input id="nom" type="text" maxlength="24" value="Boulangerie Martin" autocomplete="off"></div>
+<div><label for="mt">Montant de la facture (€)</label><input id="mt" type="number" inputmode="decimal" min="1" max="999999" value="1240"></div>
+</div>
+<fieldset class="choix" style="margin-top:16px"><legend>Il paie</legend><label><input type="radio" name="fin" value="2"><span>Vite</span></label><label><input type="radio" name="fin" value="9" checked><span>Après 3 rappels</span></label><label><input type="radio" name="fin" value="99"><span>Jamais</span></label></fieldset>
+<div class="row"><button id="go">Lancer la démo</button></div>
+</section>
+
+<section class="card">
+<div class="scene">
+<div>
+<div class="facture"><div class="haut"><span>Facture n° 2027-014</span><span id="fc"></span></div><div class="mt" id="fm"></div><div class="small" id="fe">À régler avant le 15 mars</div><div class="tampon att" id="tp">EN ATTENTE</div></div>
+<div class="jour"><b id="j">J-5</b><span class="sous" style="margin:0" id="jt">Cinq jours avant la date limite</span></div>
+<div class="frise" id="frise" aria-hidden="true"><div class="rail"></div><div class="fait" id="fait"></div></div>
+<ol class="jnl" id="jnl" aria-live="polite"></ol>
+</div>
+<div class="tel" aria-hidden="true"><div class="ecran"><div class="h" id="heure">9:00</div><div class="d" id="datee">mercredi 10 mars</div><div id="notes" style="display:flex;flex-direction:column;gap:8px"></div></div></div>
+</div>
+<p class="small" style="margin:18px 0 0">Démonstration avec des données inventées : aucun message n'est envoyé.</p>
+</section>
+
+<section class="card texte">
+<h2>Ce que tu as à faire, toi</h2>
+<p>Rien entre la facture et le paiement. Le système lit tes factures là où elles sont déjà, écrit avec tes mots, et te prévient dans deux cas : le client a payé, ou il est temps de décrocher ton téléphone.</p>
+<ul><li>Les textes sont les tiens : tu les relis et tu les modifies.</li><li>Un client à ménager ? Tu le retires de la liste en un clic.</li><li>Dès que la facture est payée, plus aucun rappel ne part.</li></ul>
+</section>
+
+<section class="card cta">
+<h2>La même chose chez toi, en une semaine</h2>
+<p><b style="color:#fff">490 € une fois</b>, puis un suivi facultatif à 29 € par mois. Pour les 2 premières entreprises : -40 %.</p>
+<div class="row"><a class="btn" href="https://comeup.com/fr/service/571195/automatiser-les-relances-de-vos-factures-impayees-par-email-et-sms" rel="noopener">Voir l'offre</a></div>
+</section>
+</main>
+<footer><div class="w">Outil gratuit d'Automatisation TPE. Aucun cookie, aucune donnée envoyée. <a href="mentions-legales.html" rel="nofollow">Mentions légales</a></div></footer>
+<script>
+const $=i=>document.getElementById(i),D=-5,F=22,eur=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:n%1?2:0}),ech=new Date(2027,2,15,12);
+const RAPPELS=[[-3,'E-mail','Votre facture arrive à échéance','Bonjour, la facture n° 2027-014 de {m} est à régler avant le 15 mars. Bonne journée !','Rappel poli, avant la date'],[1,'SMS','Un oubli ?','Bonjour, sauf erreur de notre part, la facture de {m} n\'est pas encore réglée. Voici le lien.','Premier rappel, sans reproche'],[7,'E-mail','Facture en retard de 7 jours','Bonjour, pouvez-vous nous donner une date de règlement pour {m} ?','On demande une date'],[15,'E-mail','Dernier rappel avant mise en demeure','Sans règlement sous 8 jours, l\'indemnité de 40 € et les pénalités s\'appliquent.','Ton ferme, lettre prête']];
+const x=j=>(j-D)/(F-D)*100,nomJ=j=>j?`J${j>0?'+':'-'}${Math.abs(j)}`:'Jour J';
+$('frise').insertAdjacentHTML('beforeend',RAPPELS.map(r=>`<div class="p" data-j="${r[0]}" style="left:${x(r[0])}%"><span>${nomJ(r[0])}</span></div>`).join(''));
+let tour=0;const calme=matchMedia('(prefers-reduced-motion:reduce)').matches,texte=(p,c,t)=>{const e=document.createElement(p);if(c)e.className=c;e.textContent=t;return e};
+const client=()=>$('nom').value.trim()||'Ton client',montant=()=>eur(Math.max(1,parseFloat($('mt').value)||0));
+function carte(){$('fc').textContent=client();$('fm').textContent=montant()}
+function jour(j){$('j').textContent=nomJ(j);$('jt').textContent=j<0?`${-j} jour${j<-1?'s':''} avant la date limite`:j?`${j} jour${j>1?'s':''} de retard`:'Dernier jour pour payer';$('fait').style.width=x(j)+'%';const d=new Date(ech);d.setDate(d.getDate()+j);$('datee').textContent=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}
+function note(j,t){const l=document.createElement('li');l.append(texte('b','',nomJ(j)),texte('span','',t));$('jnl').append(l)}
+function notif(canal,titre,corps,moi){const n=document.createElement('div');n.className='n'+(moi?' moi':'');const i=document.createElement('i');i.append(texte('span','',canal),texte('span','','maintenant'));n.append(i,texte('b','',titre),document.createTextNode(corps));$('notes').prepend(n);while($('notes').children.length>3)$('notes').lastChild.remove()}
+function tampon(c,t){const p=$('tp');p.className='tampon';void p.offsetWidth;p.className='tampon '+c;p.textContent=t}
+const pause=ms=>new Promise(r=>setTimeout(r,calme?Math.min(ms,350):ms));
+async function lancer(){
+  const moi=++tour,fin=+document.querySelector('[name=fin]:checked').value,m=montant();carte();$('jnl').innerHTML='';$('notes').innerHTML='';document.querySelectorAll('.p').forEach(p=>p.className='p');tampon('att','EN ATTENTE');$('go').textContent='Relancer la démo';
+  for(let j=D;j<=F;j++){
+    if(moi!==tour)return;jour(j);
+    if(j===1&&fin>=1)tampon('ret','EN RETARD');
+    const r=RAPPELS.find(r=>r[0]===j);
+    if(r){document.querySelector(`.p[data-j="${j}"]`).classList.add('ok');notif(r[1],r[2],r[3].replace('{m}',m));note(j,`${r[1]} envoyé. ${r[4]}.`);await pause(2300);if(moi!==tour)return}
+    if(j===fin){await pause(500);if(moi!==tour)return;tampon('pay','PAYÉE');notif('Ta banque','Virement envoyé',`${m} vers ton artisan`,true);note(j,`${client()} a payé ${m}. Les rappels s'arrêtent.`);document.querySelectorAll('.p:not(.ok)').forEach(p=>p.classList.add('non'));return}
+    await pause(r?200:230);
+  }
+  note(F,'Toujours rien : tu reçois une alerte avec la mise en demeure prête à envoyer.');
+}
+$('go').onclick=()=>{lancer();document.querySelector('.scene').scrollIntoView({block:'nearest',behavior:calme?'auto':'smooth'})};
+['nom','mt'].forEach(i=>$(i).addEventListener('input',carte));carte();jour(D);
+// La démo démarre seule quand elle arrive à l'écran, une seule fois.
+if('IntersectionObserver'in window&&!calme){const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){o.disconnect();if(!tour)lancer()}},{threshold:.35});o.observe(document.querySelector('.scene'))}
+</script>
+</body>
+</html>

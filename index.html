@@ -10,6 +10,8 @@
 <meta property="og:url" content="https://ple07.github.io/factures-impayees/">
 <meta property="og:title" content="Facture impayée : calculez vos pénalités de retard et générez votre lettre de relance">
 <meta property="og:description" content="Outil gratuit : pénalités de retard (taux BCE + 10 points), indemnité de 40 €, lettre de relance ou mise en demeure prête à envoyer.">
+<meta property="og:image" content="https://ple07.github.io/factures-impayees/img/partage.jpg">
+<link rel="icon" href="img/tchac-32.png">
 <meta name="robots" content="index,follow">
 <style>
 :root{--ink:#111;--mut:#555;--acc:#e0301e;--ok:#1a7f4b;--bg:#fafafa;--card:#fff;--line:#e3e3e3}
@@ -17,6 +19,7 @@
 header{background:#111;color:#fff;padding:36px 20px 30px}header .w{max-width:920px;margin:auto}
 h1{font-size:clamp(1.6rem,4vw,2.4rem);margin:0 0 8px;line-height:1.15}h1 em{color:#ff5a45;font-style:normal}
 header p{margin:0;color:#ccc;max-width:680px}
+header{padding-top:10px}nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 -12px 26px;font-size:.92rem}nav::-webkit-scrollbar{display:none}nav a{flex:none;white-space:nowrap;color:#ccc;text-decoration:none;padding:10px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}nav a:hover{color:#fff}nav a[aria-current]{color:#fff;background:rgba(255,255,255,.14)}
 main{max-width:920px;margin:auto;padding:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;margin:18px 0}
 h2{margin:0 0 12px;font-size:1.3rem}
@@ -55,6 +58,7 @@ button:active,.btn:active{transform:scale(.95,.92)}
 .cta .btn{will-change:transform}.cta .btn span{display:inline-block;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
 details[open]>:not(summary){animation:drop .26s ease-out;transform-origin:top left}
 @keyframes drop{from{opacity:0;transform:translateY(-6px) scaleY(.96)}}
+@media(max-width:430px){.seg button{font-size:.8rem;padding:9px 4px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script type="application/ld+json">
@@ -67,6 +71,7 @@ details[open]>:not(summary){animation:drop .26s ease-out;transform-origin:top le
 </head>
 <body>
 <header><div class="w">
+<nav aria-label="Outils"><a href="./" aria-current="page">Pénalités de retard</a><a href="cout-paperasse.html">Coût de la paperasse</a><a href="verifier-facture.html">Vérifier ma facture</a><a href="demo-relance.html">Voir une relance</a></nav>
 <h1>Ton client paie en retard ? <em>Calcule ce qu'il te doit</em> et envoie la bonne lettre.</h1>
 <p>Calculateur des pénalités de retard et de l'indemnité de 40 € entre professionnels, puis lettre de relance ou mise en demeure prête à envoyer. Gratuit, sans inscription : tout reste dans ton navigateur.</p>
 </div></header>
@@ -115,8 +120,13 @@ details[open]>:not(summary){animation:drop .26s ease-out;transform-origin:top le
 <h2>Marre de relancer à la main ?</h2>
 <p>J'installe chez toi un système qui envoie ces relances tout seul, par e-mail et SMS, au bon moment (J-3, J+1, J+7, J+15) et qui s'arrête dès que le client paie. Installé en une semaine, dans tes propres outils. Zéro appel, zéro oubli.</p>
 <p><b>490 € une fois</b>, puis suivi facultatif à 29 €/mois. Pour les 2 premières entreprises : -40 %.</p>
-<a class="btn" href="https://comeup.com/fr/service/571195/automatiser-les-relances-de-vos-factures-impayees-par-email-et-sms" rel="noopener"><span>Voir l'offre</span></a>
+<a class="btn" href="https://comeup.com/fr/service/571195/automatiser-les-relances-de-vos-factures-impayees-par-email-et-sms" rel="noopener"><span>Voir l'offre</span></a> <a href="demo-relance.html" style="margin-left:14px;display:inline-block;padding:12px 0">Voir la démo en 20 secondes</a>
 <p class="small" style="color:#bbb">Automatisation TPE : relances, devis et factures en automatique (n8n + IA).</p>
+</section>
+
+<section class="card">
+<h2>Il ne répond toujours pas ?</h2>
+<p>Depuis le 19 décembre 2026, entre commerçants, une facture non contestée peut devenir un titre exécutoire <b>sans passer devant le juge</b>. <a href="sans-juge.html">Vérifie si tu y as droit et calcule tes dates</a>.</p>
 </section>
 
 <section class="card" id="faq">

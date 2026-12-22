@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ta facture est-elle en règle ? Vérification gratuite des mentions obligatoires 2027</title>
+<meta name="description" content="Coche ce qui est écrit sur ta facture : la page te dit ce qui manque et te donne la phrase exacte à ajouter. Mentions obligatoires à jour, gratuit, sans inscription.">
+<link rel="canonical" href="https://ple07.github.io/factures-impayees/verifier-facture.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ple07.github.io/factures-impayees/verifier-facture.html">
+<meta property="og:title" content="Ta facture est-elle en règle ?">
+<meta property="og:description" content="Coche ce qui est écrit, la page te dit ce qui manque et te donne la phrase à ajouter.">
+<meta property="og:image" content="https://ple07.github.io/factures-impayees/img/partage.jpg">
+<link rel="icon" href="img/tchac-32.png">
+<link rel="stylesheet" href="site.css">
+<style>
+.bilan{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 20px;margin:0 0 18px;box-shadow:var(--ombre)}
+.jauge{flex:1;height:10px;border-radius:5px;background:#e4e1ee;overflow:hidden}.jauge i{display:block;height:100%;width:0;border-radius:5px;background:var(--ok);transition:width .3s cubic-bezier(.2,.8,.2,1)}
+.bilan b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.m{display:grid;grid-template-columns:28px 1fr;gap:4px 14px;padding:14px 0;border-top:1px solid var(--line);cursor:pointer;font-weight:400;margin:0;font-size:1rem}
+.m input{width:26px;height:26px;margin:0;accent-color:var(--ok);cursor:pointer}.m span{color:var(--mut);font-size:.92rem;grid-column:2}.m strong{font-weight:620}
+.manque{border-top:1px solid var(--line);padding:14px 0}.manque p{margin:4px 0 8px}
+.ecrire{background:#f4f3f9;border-radius:12px;padding:12px 14px;font-size:.96rem}
+.bon{background:var(--ok-doux);color:#0d4f2e;border-radius:14px;padding:16px 18px;font-weight:600}
+.choix{margin-bottom:18px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Que risque-t-on si une mention obligatoire manque sur une facture ?","acceptedAnswer":{"@type":"Answer","text":"Une amende fiscale de 15 € par mention manquante ou inexacte, plafonnée au quart du montant de la facture (article 1737 du CGI). Une amende administrative peut aussi s'appliquer, jusqu'à 75 000 € pour une personne physique et 375 000 € pour une société."}},
+{"@type":"Question","name":"Quelles sont les nouvelles mentions obligatoires en 2027 ?","acceptedAnswer":{"@type":"Answer","text":"Pour les PME et les micro-entreprises, à partir du 1er septembre 2027 : le numéro SIREN du client, l'adresse de livraison si elle est différente, la nature des opérations (biens, services ou les deux) et, le cas échéant, l'option pour le paiement de la TVA d'après les débits."}}
+]}
+</script>
+</head>
+<body>
+<header><div class="w">
+<nav aria-label="Outils"><a href="./">Pénalités de retard</a><a href="cout-paperasse.html">Coût de la paperasse</a><a href="verifier-facture.html" aria-current="page">Vérifier ma facture</a><a href="demo-relance.html">Voir une relance</a></nav>
+<div class="hero"><div class="t">
+<h1>Ta facture est-elle <em>en règle</em> ?</h1>
+<p>Prends ta dernière facture et coche ce qui est écrit dessus. La page te dit ce qui manque et te donne la phrase à ajouter.</p>
+</div><img src="img/tchac-montre.webp" width="312" height="430" alt=""></div>
+</div></header>
+<main class="w">
+
+<section class="card">
+<h2>Ta situation</h2>
+<p class="sous">La liste s'adapte à tes réponses.</p>
+<fieldset class="choix"><legend>Tu es</legend><label><input type="radio" name="statut" value="ei" checked><span>Entrepreneur individuel ou micro</span></label><label><input type="radio" name="statut" value="ste"><span>Société (SARL, SAS, EURL…)</span></label></fieldset>
+<fieldset class="choix"><legend>Ton client est</legend><label><input type="radio" name="client" value="pro" checked><span>Un professionnel</span></label><label><input type="radio" name="client" value="part"><span>Un particulier</span></label></fieldset>
+<fieldset class="choix"><legend>La TVA</legend><label><input type="radio" name="tva" value="non" checked><span>Je ne la facture pas (franchise)</span></label><label><input type="radio" name="tva" value="oui"><span>Je la facture</span></label></fieldset>
+<fieldset class="choix" style="margin:0"><legend>Ton métier</legend><label><input type="checkbox" name="btp" value="1"><span>Artisan avec assurance obligatoire (bâtiment)</span></label><label><input type="checkbox" name="a2027" value="1"><span>Préparer aussi septembre 2027</span></label></fieldset>
+</section>
+
+<div class="bilan" role="status"><b id="score">0 / 0</b><div class="jauge"><i id="jauge"></i></div><span class="small" id="mot"></span></div>
+
+<section class="card">
+<h2>Coche ce qui est déjà écrit</h2>
+<div id="liste"></div>
+</section>
+
+<section class="card" id="resultat">
+<h2>Ce qu'il te reste à ajouter</h2>
+<div id="manques"></div>
+<div class="row" id="actions"><button id="copie">Copier tout ce qui manque</button></div>
+</section>
+
+<section class="card texte">
+<h2>Ce que tu risques</h2>
+<p>L'administration fiscale peut demander <b>15 € par mention manquante ou fausse</b>, avec un plafond d'un quart du montant de la facture. Une amende administrative existe aussi : jusqu'à 75 000 € pour une personne et 375 000 € pour une société.</p>
+<p>L'autre risque est plus courant : un client de mauvaise foi se sert d'une facture mal faite pour repousser son paiement.</p>
+<p class="small">Sources : <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F31808">service-public.gouv.fr, mentions obligatoires</a>, <a href="https://bofip.impots.gouv.fr/bofip/724-PGP.html">BOFiP, article 1737 du CGI</a>, <a href="https://www.entreprises.cci-paris-idf.fr/web/reglementation/developpement-entreprise/droit-fiscal/mentions-fiscales-factures">CCI Paris Île-de-France</a>. Vérifié le 22 décembre 2026. Certaines activités ont des mentions en plus (éco-participation, autoliquidation, garantie de conformité). Cette page ne remplace pas un conseil juridique.</p>
+</section>
+
+<section class="card cta">
+<h2>Facture en règle, mais pas payée ?</h2>
+<p>Calcule les pénalités et l'indemnité de 40 € que ton client te doit, puis récupère la lettre toute prête.</p>
+<div class="row"><a class="btn" href="./">Calculer ce qu'il me doit</a></div>
+</section>
+</main>
+<footer><div class="w">Outil gratuit d'Automatisation TPE. Aucun cookie, aucune donnée envoyée. <a href="mentions-legales.html" rel="nofollow">Mentions légales</a></div></footer>
+<script>
+// [identifiant, quand (s = situation), titre, précision, phrase à ajouter]
+const M=[
+["numero",()=>1,"Un numéro unique","Les numéros se suivent, sans trou ni doublon.","Facture n° 2027-001"],
+["date",()=>1,"La date de la facture","Le jour où tu l'émets.","Date d'émission : 05/01/2027"],
+["presta",()=>1,"La date de la prestation ou de la vente","Même si c'est le même jour que la facture.","Prestation réalisée le 04/01/2027"],
+["moi",()=>1,s=>s.statut==="ei"?"Ton nom, avec « EI »":"Le nom, la forme et le capital de ta société",s=>s.statut==="ei"?"Ton nom et ton prénom, suivis de « EI » ou « Entrepreneur individuel », et ton adresse.":"Avec l'adresse du siège.",s=>s.statut==="ei"?"[Prénom Nom] EI, [adresse]":"[Dénomination], SARL au capital de [montant] €, [adresse du siège]"],
+["siren",()=>1,"Ton numéro SIREN","Neuf chiffres. Le SIRET le contient déjà.","SIREN [9 chiffres]"],
+["client",()=>1,"Le nom et l'adresse du client",s=>s.client==="pro"?"Pour une entreprise, l'adresse de son siège et celle de facturation si elle est différente.":"Son nom et son adresse.","[Nom du client], [adresse]"],
+["bon",s=>s.client==="pro","Le numéro de bon de commande, s'il y en a un","Pas de bon de commande ? Coche, tu n'as rien à écrire.","Bon de commande n° [numéro]"],
+["detail",()=>1,"Le détail de chaque ligne",s=>"Ce que tu as fait ou vendu, la quantité, le prix unitaire hors taxes"+(s.tva==="oui"?" et le taux de TVA.":"."),s=>s.tva==="oui"?"Pose de carrelage : 12 m² × 45,00 € HT, TVA 10 %":"Pose de carrelage : 12 m² × 45,00 €"],
+["remise",()=>1,"Les remises accordées","Aucune remise ? Coche, tu n'as rien à écrire.","Remise de 5 % : -27,00 €"],
+["totaux",()=>1,s=>s.tva==="oui"?"Le total HT, la TVA et le total TTC":"Le total à payer",s=>s.tva==="oui"?"La TVA est séparée par taux.":"En franchise, un seul total suffit.",s=>s.tva==="oui"?"Total HT : 540,00 €, TVA 10 % : 54,00 €, total TTC : 594,00 €":"Total à payer : 540,00 €"],
+["franchise",s=>s.tva==="non","La phrase « TVA non applicable »","Obligatoire si tu ne factures pas la TVA.","TVA non applicable, art. 293 B du code général des impôts"],
+["tvaintra",s=>s.tva==="oui",s=>s.client==="pro"?"Ton numéro de TVA et celui du client":"Ton numéro de TVA","Facultatif si la facture ne dépasse pas 150 € HT.",s=>"N° de TVA intracommunautaire : FR[…]"+(s.client==="pro"?". N° de TVA du client : FR[…]":"")],
+["echeance",()=>1,"La date limite de paiement","Une vraie date, pas seulement « à réception ».","À régler avant le 04/02/2027"],
+["escompte",()=>1,"Les conditions d'escompte","Même quand tu n'en proposes pas.","Pas d'escompte pour paiement anticipé"],
+["penalites",s=>s.client==="pro","Le taux des pénalités de retard","Sans taux choisi, c'est celui de la Banque centrale européenne plus 10 points.","En cas de retard, pénalités au taux de la BCE majoré de 10 points"],
+["quarante",s=>s.client==="pro","L'indemnité de 40 €","Seulement entre professionnels.","Indemnité forfaitaire pour frais de recouvrement en cas de retard : 40 €"],
+["assurance",s=>s.btp,"Ton assurance professionnelle","Le nom de l'assureur, ses coordonnées et la zone couverte. À écrire aussi sur tes devis.","Assurance décennale : [assureur], [adresse], contrat n° [numéro], couverture : France"],
+["sirenclient",s=>s.a2027&&s.client==="pro","Le SIREN de ton client","Nouveau pour les petites entreprises au 1er septembre 2027.","SIREN du client : [9 chiffres]"],
+["nature",s=>s.a2027,"La nature de l'opération","Nouveau au 1er septembre 2027 : vente de biens, prestation de services, ou les deux.","Nature de l'opération : prestation de services"],
+["livraison",s=>s.a2027,"L'adresse de livraison ou de chantier","Nouveau au 1er septembre 2027, si elle est différente de celle du client. Même adresse ? Coche.","Adresse du chantier : [adresse]"],
+["debits",s=>s.a2027&&s.tva==="oui","L'option « TVA d'après les débits »","Nouveau au 1er septembre 2027, si tu as pris cette option. Sinon, coche.","Option pour le paiement de la taxe d'après les débits"]
+];
+const $=i=>document.getElementById(i),v=(x,s)=>typeof x==='function'?x(s):x,coche=new Set();
+const sit=()=>({statut:document.querySelector('[name=statut]:checked').value,client:document.querySelector('[name=client]:checked').value,tva:document.querySelector('[name=tva]:checked').value,btp:document.querySelector('[name=btp]').checked,a2027:document.querySelector('[name=a2027]').checked});
+let dus=[],S;
+function liste(){S=sit();dus=M.filter(m=>m[1](S));$('liste').innerHTML=dus.map(([id,,t,p])=>`<label class="m"><input type="checkbox" data-id="${id}"${coche.has(id)?' checked':''}><strong>${v(t,S)}</strong><span>${v(p,S)}</span></label>`).join('');bilan()}
+function bilan(){const m=dus.filter(x=>!coche.has(x[0])),ok=dus.length-m.length;$('score').textContent=`${ok} / ${dus.length}`;$('jauge').style.width=ok/dus.length*100+'%';
+  $('mot').textContent=!ok?'Coche au fur et à mesure':m.length?`Il manque ${m.length} mention${m.length>1?'s':''}`:'En règle';
+  $('manques').innerHTML=!ok?'<p class="sous" style="margin:0">Coche d\'abord ce qui est écrit sur ta facture. Le reste s\'affichera ici, avec la phrase à ajouter.</p>':m.length?m.map(([,,t,p,e])=>`<div class="manque"><strong>${v(t,S)}</strong><p class="small">${v(p,S)}</p><div class="ecrire">${v(e,S)}</div></div>`).join(''):'<div class="bon">Rien : toutes les mentions de ta situation sont là.</div>';$('actions').style.display=m.length&&ok?'':'none'}
+$('liste').addEventListener('change',e=>{const id=e.target.dataset.id;e.target.checked?coche.add(id):coche.delete(id);bilan()});
+document.querySelectorAll('.choix input').forEach(i=>i.addEventListener('change',liste));
+$('copie').onclick=async e=>{const t=dus.filter(x=>!coche.has(x[0])).map(x=>v(x[4],S)).join('\n'),b=e.target,a=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copié';setTimeout(()=>b.textContent=a,1800)}catch{prompt('Copie ce texte :',t)}};
+liste();
+</script>
+</body>
+</html>

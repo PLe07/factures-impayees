@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Combien te coûte ta paperasse ? Calculateur gratuit pour artisans et TPE</title>
+<meta name="description" content="Devis, factures, relances, mails : règle tes heures, la page calcule ce que ta paperasse te coûte par an et par où commencer. Gratuit, sans inscription.">
+<link rel="canonical" href="https://ple07.github.io/factures-impayees/cout-paperasse.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ple07.github.io/factures-impayees/cout-paperasse.html">
+<meta property="og:title" content="Combien te coûte ta paperasse ?">
+<meta property="og:description" content="Règle tes heures, vois le prix en euros par an. Gratuit, sans inscription.">
+<meta property="og:image" content="https://ple07.github.io/factures-impayees/img/partage.jpg">
+<link rel="icon" href="img/tchac-32.png">
+<link rel="stylesheet" href="site.css">
+<style>
+.res{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;align-items:center}
+.gros{font-size:clamp(2.7rem,8.5vw,4.6rem);font-weight:760;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;color:var(--acc);margin:4px 0 8px}
+.trois{display:grid;gap:12px;margin:0;padding:0;list-style:none}.trois li{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding-bottom:10px}.trois b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tache{display:grid;grid-template-columns:1fr 92px;gap:2px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.tache label{margin:0}.tache input{grid-column:1}.tache output{grid-column:2;grid-row:1/3;text-align:right;font-weight:650;font-variant-numeric:tabular-nums}.tache output small{display:block;font-weight:400;color:var(--mut)}
+.barres{display:grid;gap:12px;margin:14px 0 0}.b{display:grid;grid-template-columns:minmax(110px,190px) 1fr;gap:4px 14px;align-items:center;font-size:.95rem}
+.piste{display:flex;align-items:center;gap:10px;min-width:0}.piste i{display:block;height:16px;border-radius:0 4px 4px 0;background:#d93a1a;min-width:2px;transition:width .3s cubic-bezier(.2,.8,.2,1)}.piste span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.b.non i{background:#b9b5cc}
+@media(max-width:720px){.res{grid-template-columns:1fr;gap:18px}}
+@media(max-width:480px){.b{grid-template-columns:1fr}.tache{grid-template-columns:1fr 78px}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Combien te coûte ta paperasse ?","url":"https://ple07.github.io/factures-impayees/cout-paperasse.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"fr","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
+</script>
+</head>
+<body>
+<header><div class="w">
+<nav aria-label="Outils"><a href="./">Pénalités de retard</a><a href="cout-paperasse.html" aria-current="page">Coût de la paperasse</a><a href="verifier-facture.html">Vérifier ma facture</a><a href="demo-relance.html">Voir une relance</a></nav>
+<div class="hero"><div class="t">
+<h1>Combien te coûte <em>ta paperasse</em> ?</h1>
+<p>Règle tes heures de la semaine. Le prix par an s'affiche tout de suite, avec la tâche par laquelle commencer.</p>
+</div><img src="img/tchac-pense.webp" width="380" height="430" alt=""></div>
+</div></header>
+<main class="w">
+
+<section class="card" aria-live="polite">
+<div class="res">
+<div>
+<div class="sous" style="margin:0">Ta paperasse te coûte</div>
+<div class="gros" id="an">0 €</div>
+<div class="sous" style="margin:0" id="phrase"></div>
+</div>
+<ul class="trois">
+<li><span>Heures par an</span><b id="h">0 h</b></li>
+<li><span>En semaines de 35 h</span><b id="sem">0</b></li>
+<li><span>Récupérable avec des outils (estimation)</span><b id="rec">0 €</b></li>
+</ul>
+</div>
+<div class="row"><button id="partage">Télécharger mon chiffre en image</button><button class="sec" id="copie">Copier le résultat</button></div>
+</section>
+
+<section class="card">
+<h2>Tes heures par semaine</h2>
+<p class="sous">Les réglages de départ sont un exemple. Mets les tiens, même à la louche.</p>
+<div id="taches"></div>
+<div class="grid" style="margin-top:20px">
+<div><label for="taux">Ton heure facturée (€ HT)</label><input id="taux" type="number" inputmode="decimal" min="0" max="500" step="1" value="35"></div>
+<div><label for="semaines">Semaines travaillées par an</label><input id="semaines" type="number" inputmode="numeric" min="1" max="52" value="45"></div>
+</div>
+</section>
+
+<section class="card">
+<h2>Ce qui te coûte le plus</h2>
+<p class="sous" id="conseil"></p>
+<div class="barres" id="barres"></div>
+</section>
+
+<section class="card texte">
+<h2>Comment c'est calculé</h2>
+<p>Heures par semaine × semaines travaillées × ton heure facturée. C'est ce que ces heures rapporteraient si tu les passais chez un client. Si ton carnet de commandes n'est pas plein, vois-le plutôt comme du temps à toi.</p>
+<p>La part récupérable est <b>une estimation</b> : 70 % pour les relances, 50 % pour les devis, les factures et la saisie, 30 % pour les mails et les rendez-vous. Le reste demande ta tête : choisir un prix, rassurer un client, trancher.</p>
+<p class="small">Rien de ce que tu règles ici n'est envoyé ni conservé : le calcul se fait dans ton navigateur.</p>
+</section>
+
+<section class="card cta">
+<h2>Commence par les relances de factures</h2>
+<p>C'est la tâche qu'on repousse le plus, et celle qui fait rentrer de l'argent. J'installe un système qui relance tes clients par e-mail et SMS, au bon moment, et qui s'arrête dès qu'ils paient.</p>
+<div class="row"><a class="btn" href="demo-relance.html">Voir la démo de 20 secondes</a></div>
+</section>
+</main>
+<footer><div class="w">Outil gratuit d'Automatisation TPE. Aucun cookie, aucune donnée envoyée. <a href="mentions-legales.html" rel="nofollow">Mentions légales</a></div></footer>
+<script>
+const T=[["devis","Devis à écrire et à relancer",3,.5,"Fais-toi trois devis types et laisse les rappels partir seuls à J+3 et J+7."],["factures","Factures et compta",2.5,.5,"Transforme le devis accepté en facture en un clic, sans rien recopier."],["relances","Relancer les clients qui ne paient pas",1.5,.7,"Programme quatre rappels : J-3, J+1, J+7, J+15. Tu n'y penses plus."],["mails","Mails et prises de rendez-vous",3,.3,"Mets un lien de réservation et des réponses types pour les cinq questions qui reviennent."],["saisie","Recopier d'un outil à l'autre",1,.5,"Relie les deux outils : une donnée ne se tape qu'une fois."]];
+const $=i=>document.getElementById(i),eur=n=>Math.round(n).toLocaleString('fr-FR')+' €',hf=v=>v.toLocaleString('fr-FR')+' h';
+$('taches').innerHTML=T.map(([id,nom,v])=>`<div class="tache"><label for="${id}">${nom}</label><input type="range" id="${id}" min="0" max="12" step="0.5" value="${v}"><output for="${id}" id="o-${id}"></output></div>`).join('');
+let aff=0,vise=0,anim;const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function monte(v){vise=v;if(calme){aff=v;$('an').textContent=eur(v);return}cancelAnimationFrame(anim);const de=aff,t0=performance.now();(function pas(t){const k=Math.min(1,(t-t0)/350),e=1-Math.pow(1-k,3);aff=de+(vise-de)*e;$('an').textContent=eur(aff);if(k<1)anim=requestAnimationFrame(pas)})(t0)}
+let R={};
+function calcul(){
+  const taux=Math.max(0,parseFloat($('taux').value)||0),s=Math.min(52,Math.max(0,parseFloat($('semaines').value)||0));let h=0,rec=0;
+  const l=T.map(([id,nom,,part,conseil])=>{const i=$(id),v=+i.value;i.style.setProperty('--p',v/12*100+'%');i.setAttribute('aria-valuetext',hf(v)+' par semaine');$('o-'+id).innerHTML=hf(v)+'<small>par sem.</small>';h+=v;rec+=v*part;return{nom,v,cout:v*s*taux,conseil}}).sort((a,b)=>b.cout-a.cout||b.v-a.v);
+  const an=h*s*taux;R={an,h:h*s,sem:h*s/35,rec:rec*s*taux,hs:h};monte(an);
+  $('phrase').textContent=h?`par an, soit ${eur(an/12)} par mois et ${hf(h)} par semaine.`:'Mets au moins une tâche au-dessus de zéro.';
+  $('h').textContent=hf(Math.round(R.h));$('sem').textContent=R.sem.toLocaleString('fr-FR',{maximumFractionDigits:1});$('rec').textContent=eur(R.rec);
+  const m=l[0].cout||1;$('barres').innerHTML=l.map((x,i)=>`<div class="b${i?' non':''}"><div>${x.nom}</div><div class="piste"><i style="width:${x.cout/m*68}%"></i><span>${eur(x.cout)}</span></div></div>`).join('');
+  $('conseil').textContent=l[0].v?`« ${l[0].nom} » arrive en tête. ${l[0].conseil}`:'';
+}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calcul));calcul();
+const lien='https://ple07.github.io/factures-impayees/cout-paperasse.html';
+function dit(b,t){const a=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=a,1800)}
+$('copie').onclick=async e=>{const t=`Ma paperasse me coûte ${eur(R.an)} par an (${hf(R.hs)} par semaine). Et toi ? ${lien}`;try{await navigator.clipboard.writeText(t);dit(e.target,'Copié')}catch{prompt('Copie ce texte :',t)}};
+$('partage').onclick=async e=>{
+  const b=e.target,c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),f='-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
+  x.fillStyle='#1b1a45';x.fillRect(0,0,1080,1350);x.textAlign='left';x.fillStyle='#d5d3f0';x.font='600 54px '+f;x.fillText('Ma paperasse me coûte',84,190);
+  let t=230;x.fillStyle='#ff8a66';do{t-=6;x.font=`800 ${t}px ${f}`}while(x.measureText(eur(R.an)).width>912);x.fillText(eur(R.an),76,190+t*1.02);const y=190+t*1.02;
+  x.fillStyle='#fff';x.font='600 54px '+f;x.fillText('par an.',84,y+90);x.fillStyle='#d5d3f0';x.font='400 44px '+f;x.fillText(`${hf(R.hs)} par semaine, soit ${R.sem.toLocaleString('fr-FR',{maximumFractionDigits:1})} semaines par an.`,84,y+176);
+  const im=new Image();im.src='img/tchac-pense.webp';try{await im.decode();const l=430,h=l*im.naturalHeight/im.naturalWidth;x.drawImage(im,590,1350-h,l,h)}catch{}
+  x.fillStyle='#fff';x.font='700 46px '+f;x.fillText('Et toi ?',84,1190);x.fillStyle='#b9b6e2';x.font='400 32px '+f;x.fillText('ple07.github.io/',84,1244);x.fillText('factures-impayees',84,1286);
+  const a=document.createElement('a');a.download='ma-paperasse.png';a.href=c.toDataURL('image/png');a.click();dit(b,'Image enregistrée')};
+</script>
+</body>
+</html>
