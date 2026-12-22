@@ -4,4 +4,4 @@ Outil gratuit, sans inscription ni cookie : calcul des pénalités de retard ent
 
 En ligne : https://ple07.github.io/factures-impayees/
 
-Édité par Léopold Alzieu EI (SIRET 131 783 870 00010).
+[Mentions légales](https://ple07.github.io/factures-impayees/mentions-legales.html)
