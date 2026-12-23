@@ -1,0 +1,101 @@
+{
+ "r01": {
+  "RELANCE": "Voilà : ple07.github.io/factures-impayees Tu mets la date et le montant, tu as la lettre prête. C'est quoi ton métier ?"
+ },
+ "r02": {
+  "RELANCE": "Voilà : ple07.github.io/factures-impayees Les 40 € sont déjà dans le calcul. Ton client, c'est une société ou un particulier ?"
+ },
+ "r03": {
+  "AUTOMATISATION": "Un SMS la veille, un autre 2 h avant, et le client confirme d'un mot. Tu prends tes rendez-vous sur papier, Google Agenda ou autre chose ?"
+ },
+ "r04": {
+  "MOTIFS": [
+   [
+    "[01]( oui)?",
+    "Tu tiens bien ta caisse. Garde quand même la lettre de côté pour le jour où : ple07.github.io/factures-impayees"
+   ],
+   [
+    "[234]( oui)?",
+    "Commence par la plus vieille facture, ce soir. La lettre est prête ici : ple07.github.io/factures-impayees Elle a combien de jours de retard ?"
+   ]
+  ]
+ },
+ "r05": {
+  "AUTOMATISATION": "Commence par chiffrer : ple07.github.io/factures-impayees/cout-paperasse.html Puis dis-moi ta plus grosse ligne, je te dis par quoi commencer."
+ },
+ "r06": {
+  "RELANCE": "Voilà : ple07.github.io/factures-impayees Les 3 lettres sont prêtes, de la polie à la ferme. On t'a sorti quelle excuse, toi ?"
+ },
+ "r07": {
+  "AUTOMATISATION": "Le message exact est là, prêt à copier : ple07.github.io/factures-impayees/avis-google.html Le même pour tous tes clients, c'est la règle."
+ },
+ "r08": {
+  "AUTOMATISATION": "Les 3 choses à préparer, dans l'ordre : ple07.github.io/factures-impayees/facture-electronique-2027.html Tu factures avec quel outil ?"
+ },
+ "r09": {
+  "RELANCE": "Tes dates et la marche à suivre : ple07.github.io/factures-impayees/sans-juge.html Ton client est une société ou un particulier ?"
+ },
+ "r10": {
+  "RELANCE": "Voilà : ple07.github.io/factures-impayees Commence par la plus vieille facture. Il te manque combien, à toi ?"
+ },
+ "r11": {
+  "AUTOMATISATION": "Code APE : sirene.gouv.fr, avec ton SIREN. TVA annuelle : finie. Mention 293 B : elle devient L. 233-3 du CIBS. Tu factures la TVA ?"
+ },
+ "r12": {
+  "AUTOMATISATION": "Avril : 1er trimestre. 4 mai : la dernière annuelle. Juillet : plus d'acompte. Mets ces 3 rappels ce soir. Tu factures avec quel outil ?"
+ },
+ "r13": {
+  "AUTOMATISATION": "À copier : TVA non applicable, article L. 233-3 du CIBS. À partir du 1er janvier. L'ancienne (293 B) passe jusqu'au 30 juin 2028."
+ },
+ "r14": {
+  "AUTOMATISATION": "=SI(ET(C2=\"\";AUJOURDHUI()>B2);\"RELANCE\";\"\") À coller en D2, puis étirer. B = date limite, C = payé le."
+ },
+ "r15": {
+  "AUTOMATISATION": "Les 3 sont là, prêts à copier : ple07.github.io/factures-impayees/devis-sans-reponse.html Tu es dans quel métier ?"
+ },
+ "r16": {
+  "RELANCE": "Le calculateur, déjà à 12,90 % : ple07.github.io/factures-impayees Tu mets la date et le montant. Il a combien de jours de retard ?"
+ },
+ "r17": {
+  "AUTOMATISATION": "À copier : « Bonjour, les 7 jours sont passés. Voici l'acompte de 30 %. Dès réception, je bloque votre date. » Tu fais quel métier ?"
+ },
+ "r18": {
+  "RELANCE": "Voilà : ple07.github.io/factures-impayees Tu mets la date et le montant, la lettre est prête. Tu en as combien en retard ?"
+ },
+ "r19": {
+  "RELANCE": "« Un souci ? Dites-le-moi. » puis « Le virement, plutôt vendredi ou lundi ? » S'il ne répond toujours pas : ple07.github.io/factures-impayees"
+ },
+ "r20": {
+  "AUTOMATISATION": "Les 3 étapes, dans l'ordre : ple07.github.io/factures-impayees/facture-electronique-2027.html Tes clients sont surtout des pros ?"
+ },
+ "r21": {
+  "RELANCE": "La lettre est prête ici : ple07.github.io/factures-impayees Commence par la plus vieille facture. Elle date de quand ?"
+ },
+ "r22": {
+  "AUTOMATISATION": "À copier : « Son devis, il compte quoi exactement ? La pose, les finitions, la garantie ? On compare ensemble si vous voulez. »"
+ },
+ "r23": {
+  "RELANCE": "Voilà : ple07.github.io/factures-impayees Demain, la machine écrit au client. Toi, tu relances comment aujourd'hui ?"
+ },
+ "r24": {
+  "AUTOMATISATION": "À copier : « Merci de votre retour. Voici ce qui s'est passé : [1 ligne]. Appelez-moi au [numéro], je m'en occupe. »"
+ },
+ "r25": {
+  "RELANCE": "Voilà : ple07.github.io/factures-impayees Les messages sont déjà écrits, polis et à la bonne heure. Tu relances par mail ou par SMS ?"
+ },
+ "r26": {
+  "RELANCE": "« Je vous mets en demeure de payer [montant] avant le [date]. » La lettre complète : ple07.github.io/factures-impayees"
+ },
+ "r27": {
+  "RELANCE": "Voilà : ple07.github.io/factures-impayees Et si tu veux la machine complète, dis-moi ton métier."
+ },
+ "r28": {
+  "AUTOMATISATION": "Au trimestre : fin janvier, fin avril, fin juillet, fin octobre. Mets un rappel 5 jours avant chaque date. Tu déclares au mois ou au trimestre ?"
+ },
+ "r29": {
+  "AUTOMATISATION": "À ajouter : « Vous disposez de 14 jours pour vous rétracter, sans motif. Formulaire joint. » Tes devis, tu les fais signer où ?"
+ },
+ "r30": {
+  "AUTOMATISATION": "Celle qui revient le plus souvent. Chiffre-la ici : ple07.github.io/factures-impayees/cout-paperasse.html C'est laquelle, chez toi ?"
+ }
+}
