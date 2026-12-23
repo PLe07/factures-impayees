@@ -63,6 +63,10 @@
   "num": "r16",
   "legende": "Entre pros, sans taux écrit dans tes conditions, les pénalités de retard passent à 12,90 % au 1er semestre 2027. Écris RELANCE. Créé avec l'IA. #artisan #facture"
  },
+ "2027-01-08": {
+  "num": "r17",
+  "legende": "Devis signé chez un particulier, aucun paiement avant 7 jours (art. L221-10), sauf réparation urgente demandée. Écris AUTOMATISATION. Créé avec l'IA. #artisan #devis"
+ },
  "2027-01-09": {
   "num": "r18",
   "legende": "Tu l'as trouvée du premier coup ? Dis-moi gauche, milieu ou droite. Et écris RELANCE, je t'envoie les lettres prêtes. Créé avec l'IA. #artisan #autoentrepreneur"
@@ -70,6 +74,10 @@
  "2027-01-10": {
   "num": "r19",
   "legende": "Garde ces 2 lignes pour le prochain client muet. Écris RELANCE, je t'envoie les lettres prêtes. Créé avec l'IA. #artisan #autoentrepreneur"
+ },
+ "2027-01-11": {
+  "num": "r20",
+  "legende": "Même sans TVA, tu dois pouvoir recevoir des factures électroniques, et en émettre au 1er septembre 2027 (impots.gouv.fr). Écris AUTOMATISATION. Créé avec l'IA. #autoentrepreneur #facture"
  },
  "2027-01-12": {
   "num": "r21",
