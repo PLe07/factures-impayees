@@ -83,6 +83,10 @@
   "num": "r23",
   "legende": "Jour 1 sur 3, elle apprend à lire tes factures. Écris RELANCE, je t'envoie les lettres prêtes. Créé avec l'IA. #artisan #automatisation"
  },
+ "2027-01-15": {
+  "num": "r24",
+  "legende": "1 étoile sur Google ? Une réponse calme se lit par tous tes futurs clients. Écris AUTOMATISATION, je t'envoie le modèle. Créé avec l'IA. #artisan #avisgoogle"
+ },
  "2027-01-16": {
   "num": "r25",
   "legende": "Jour 2 sur 3, elle apprend la politesse. Écris RELANCE, je t'envoie les lettres prêtes. Créé avec l'IA. #artisan #automatisation"
@@ -95,8 +99,16 @@
   "num": "r27",
   "legende": "Jour 3 sur 3, elle sait s'arrêter. Tu veux la voir tourner ? Écris RELANCE. Créé avec l'IA. #artisan #automatisation"
  },
+ "2027-01-19": {
+  "num": "r28",
+  "legende": "Micro-entrepreneurs, depuis le 9 décembre 2026, plus de carte à l'Urssaf à partir de 1 000 €. Passe par le virement. Écris AUTOMATISATION. Créé avec l'IA. #autoentrepreneur #urssaf"
+ },
  "2027-01-20": {
   "num": "r29",
   "legende": "Devis signé chez lui, un particulier a 14 jours pour annuler, sauf réparation urgente demandée. Signé chez toi, il est engagé. Écris AUTOMATISATION. Créé avec l'IA. #artisan #devis"
+ },
+ "2027-01-21": {
+  "num": "r30",
+  "legende": "4 heures par dimanche, c'est 200 heures par an *estimation. Commence par automatiser une seule tâche. Écris AUTOMATISATION. Créé avec l'IA. #artisan #dimanche"
  }
 }
