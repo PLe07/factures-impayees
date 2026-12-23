@@ -1,0 +1,44 @@
+{
+ "n05": {
+  "AUTOMATISATION": "=SI(C3-C2>1;\"TROU\";\"\") À coller en D3, puis étirer. Tes numéros sont en C, sans lettres. Tu factures avec quel outil ?"
+ },
+ "n06": {
+  "AUTOMATISATION": "Nomme la photo : 2026-12-23_station_64e, dans un dossier 2026-12. Et le papier dans une enveloppe par mois. Tu les gardes où, toi ?"
+ },
+ "n07": {
+  "AUTOMATISATION": "À mettre près de l’IBAN : « Merci d’écrire le numéro de la facture dans le motif du virement. » Tu pointes tes virements comment ?"
+ },
+ "n08": {
+  "AUTOMATISATION": "« Au-dessus de 1 000 €, je ne peux pas prendre de liquide. Un virement instantané ? C’est au même prix. » Ça t’est déjà arrivé ?"
+ },
+ "n09": {
+  "AUTOMATISATION": "À vérifier : numéro, dates, SIREN, adresses, prix HT, TVA ou sa mention, date limite, pénalités, 40 € si client pro. Il t’en manque une ?"
+ },
+ "n10": {
+  "AUTOMATISATION": "=SI(NB.SI(B:B;B2)>2;\"REVIENT\";\"\") À coller en D2, puis étirer. Les libellés sont en B. Tu en as trouvé combien ?"
+ },
+ "n11": {
+  "AUTOMATISATION": "Au trimestre : 31/01, 30/04, 31/07, 31/10. Au mois : avant la fin du mois suivant. Même à 0 €. Tu déclares au mois ou au trimestre ?"
+ },
+ "n12": {
+  "AUTOMATISATION": "Tes colonnes : date, client, montant, moyen de paiement, n° de facture. Dans l’ordre des dates. Tu le tiens sur quoi, aujourd’hui ?"
+ },
+ "n13": {
+  "AUTOMATISATION": "1. Photo du ticket avant de repartir. 2. Un dossier par mois. 3. Le vendredi, 5 min : tu compares avec ta banque. Il t’en manque combien ?"
+ },
+ "n14": {
+  "AUTOMATISATION": "Ton compte, moins l’Urssaf à venir, moins les factures à payer ce mois-ci, moins l’impôt. Le reste est à toi. Tu connais ton chiffre ?"
+ },
+ "n15": {
+  "AUTOMATISATION": "1. Total du devis n°… 2. Moins l’acompte, facture n°… du… 3. Reste à payer. Pas pile ? Relis. Tu factures tes acomptes, toi ?"
+ },
+ "n16": {
+  "AUTOMATISATION": "Plus de 10 000 € de ventes 2 ans de suite : un compte à part. Pas forcément pro, demande à ta banque. Tu en es où ?"
+ },
+ "n17": {
+  "AUTOMATISATION": "Achats, carburant, outillage, téléphone, assurance, banque, repas, sous-traitance. Et « à vérifier » pour les doutes. Il t’en faut une autre ?"
+ },
+ "n18": {
+  "AUTOMATISATION": "Sur la note : la date, ton nom et ton adresse, le client, le détail, le prix, le total TVA comprise. Et garde le double. Tu en fais déjà ?"
+ }
+}
