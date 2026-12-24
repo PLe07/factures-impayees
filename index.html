@@ -71,7 +71,7 @@ details[open]>:not(summary){animation:drop .26s ease-out;transform-origin:top le
 </head>
 <body>
 <header><div class="w">
-<nav aria-label="Outils"><a href="./" aria-current="page">Pénalités de retard</a><a href="cout-paperasse.html">Coût de la paperasse</a><a href="verifier-facture.html">Vérifier ma facture</a><a href="demo-relance.html">Voir une relance</a><a href="https://ma-mascotte.github.io/">Créer ma mascotte</a></nav>
+<nav aria-label="Outils"><a href="./" aria-current="page">Pénalités de retard</a><a href="cout-paperasse.html">Coût de la paperasse</a><a href="verifier-facture.html">Vérifier ma facture</a><a href="demo-relance.html">Voir une relance</a><a href="https://ma-mascotte.github.io/tchac/">Appli Tchac</a><a href="https://ma-mascotte.github.io/">Créer ma mascotte</a></nav>
 <h1>Ton client paie en retard ? <em>Calcule ce qu'il te doit</em> et envoie la bonne lettre.</h1>
 <p>Calculateur des pénalités de retard et de l'indemnité de 40 € entre professionnels, puis lettre de relance ou mise en demeure prête à envoyer. Gratuit, sans inscription : tout reste dans ton navigateur.</p>
 </div></header>
@@ -114,6 +114,13 @@ details[open]>:not(summary){animation:drop .26s ease-out;transform-origin:top le
 <textarea id="txt" aria-label="Texte de la lettre"></textarea>
 <div class="row"><button id="cp">Copier le texte</button><button class="sec" id="ml">Ouvrir dans ma messagerie</button></div>
 <p class="small">Modèle fourni à titre d'information, à adapter à ta situation. Pour une mise en demeure, l'envoi en recommandé avec accusé de réception est conseillé.</p>
+</section>
+
+<section class="card" id="appli">
+<h2>3. La prochaine relance, sans y penser</h2>
+<p class="sous">Mets cette facture dans l'appli Tchac. Elle garde la date, te dit quel client relancer aujourd'hui, et le SMS ou l'e-mail est déjà écrit.</p>
+<div class="row"><a class="btn" id="suivre" href="https://ma-mascotte.github.io/tchac/">Suivre cette facture dans l'appli</a></div>
+<p class="small">Gratuit jusqu'à 3 factures en attente, sans compte. Ce que tu as saisi ici passe directement dans l'appli, sans serveur.</p>
 </section>
 
 <section class="card cta">
@@ -184,6 +191,8 @@ seg.addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;co
 addEventListener('resize',()=>place(cur,false));place(0,false);
 // bouton magnétique : il se penche vers la souris, le texte aussi
 const mag=document.querySelector('.cta .btn');if(window.matchMedia&&matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const zone=mag.closest('.cta');zone.addEventListener('mousemove',e=>{const r=mag.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy);if(d>160){mag.style.transform='';mag.firstChild.style.transform='';return}mag.style.transition='transform .15s ease-out';mag.style.transform=`translate(${dx*.22}px,${dy*.3}px)`;mag.firstChild.style.transform=`translate(${dx*.1}px,${dy*.12}px)`});zone.addEventListener('mouseleave',()=>{mag.style.transition='';mag.style.transform='';mag.firstChild.style.transform=''})}
+// la facture part après le # : le navigateur garde cette partie de l'adresse pour lui
+$('suivre').onclick=()=>{const q=new URLSearchParams(),v=i=>$(i).value.trim();if(v('cli')||v('num')||v('mt')!==$('mt').defaultValue)for(const [k,i] of [['client','cli'],['montant','mt'],['limite','ech'],['num','num'],['moi','moi']])if(v(i))q.set(k,v(i));$('suivre').hash=q.toString()};
 $('ml').onclick=()=>{const v=$('txt').value,i=v.indexOf('\n');location.href='mailto:?subject='+encodeURIComponent(v.slice(0,i).replace(/^Objet : /,''))+'&body='+encodeURIComponent(v.slice(i+1).trim())};
 compute();
 </script>
