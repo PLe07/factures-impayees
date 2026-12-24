@@ -12,12 +12,12 @@
   "legende": "Deux lapins par semaine à 60 €, ça fait 480 € par mois (exemple). Un rappel la veille, un autre 2 h avant, et la place se libère à temps. Écris AUTOMATISATION. Créé avec l'IA. #artisan #coiffeur"
  },
  "2026-12-26": {
-  "num": "r02",
-  "legende": "Une facture payée en retard par un client pro, c'est 40 € de plus pour toi. C'est la loi, article L441-10. Écris RELANCE, je t'envoie le calculateur gratuit. Créé avec l'IA. #facture #artisan"
+  "num": "m01",
+  "legende": "Boulanger, plombier, coiffeur, garagiste… Écris ton métier en commentaire, je fabrique les plus demandés. Créé avec l'IA. #artisan #commerce"
  },
  "2026-12-27": {
-  "num": "r05",
-  "legende": "Ton client voit le chantier, pas les devis, les factures et les relances du soir. 10 h par semaine à 35 €, ça fait 1 400 € par mois (estimation). Écris AUTOMATISATION. Créé avec l'IA. #artisan #tpe"
+  "num": "r33",
+  "legende": "Le QR code dit si c'est ouvert, et quand tu rouvres. Écris HORAIRES, l'affiche est gratuite. Créé avec l'IA. #commerce #boutique"
  },
  "2026-12-28": {
   "num": "r13",
@@ -52,12 +52,12 @@
   "legende": "Le régime simplifié de TVA disparaît le 1er janvier 2027 (impots.gouv.fr). Le passage est automatique, voici tes dates. Écris AUTOMATISATION. Créé avec l'IA. #tva #artisan"
  },
  "2027-01-05": {
-  "num": "r15",
-  "legende": "Un devis sans réponse se relance avec une vraie question. Trois messages prêts, J+3, J+7 et J+14. Écris AUTOMATISATION, je te les envoie. Créé avec l'IA. #devis #artisan"
+  "num": "r32",
+  "legende": "Soldes d'hiver, du 6 janvier au 9 février 2027 (autres dates en Lorraine et outre-mer). Écris SOLDES, l'affiche est gratuite. Créé avec l'IA. #commerce #soldes"
  },
  "2027-01-06": {
-  "num": "r04",
-  "legende": "Quatre questions sur tes factures, compte tes oui. Deux ou plus, et Tchac peut relancer à ta place. Écris ton nombre de oui en commentaire. Créé avec l'IA. #artisan #facture"
+  "num": "r34",
+  "legende": "Elle compte les jours et écrit le message, c'est toi qui l'envoies. Écris APPLI, je t'envoie le lien. Créé avec l'IA. #artisan #facture"
  },
  "2027-01-07": {
   "num": "r16",
@@ -118,5 +118,25 @@
  "2027-01-21": {
   "num": "r30",
   "legende": "4 heures par dimanche, c'est 200 heures par an *estimation. Commence par automatiser une seule tâche. Écris AUTOMATISATION. Créé avec l'IA. #artisan #dimanche"
+ },
+ "2027-01-22": {
+  "num": "r31",
+  "legende": "Une vraie machine à relancer, filmée à l'écran, avec des factures d'exemple. Tu la veux ? Écris RELANCE. Créé avec l'IA. #artisan #automatisation"
+ },
+ "2027-01-23": {
+  "num": "r02",
+  "legende": "Une facture payée en retard par un client pro, c'est 40 € de plus pour toi. C'est la loi, article L441-10. Écris RELANCE, je t'envoie le calculateur gratuit. Créé avec l'IA. #facture #artisan"
+ },
+ "2027-01-24": {
+  "num": "r05",
+  "legende": "Ton client voit le chantier, pas les devis, les factures et les relances du soir. 10 h par semaine à 35 €, ça fait 1 400 € par mois (estimation). Écris AUTOMATISATION. Créé avec l'IA. #artisan #tpe"
+ },
+ "2027-01-25": {
+  "num": "r15",
+  "legende": "Un devis sans réponse se relance avec une vraie question. Trois messages prêts, J+3, J+7 et J+14. Écris AUTOMATISATION, je te les envoie. Créé avec l'IA. #devis #artisan"
+ },
+ "2027-01-26": {
+  "num": "r04",
+  "legende": "Quatre questions sur tes factures, compte tes oui. Deux ou plus, et Tchac peut relancer à ta place. Écris ton nombre de oui en commentaire. Créé avec l'IA. #artisan #facture"
  }
 }

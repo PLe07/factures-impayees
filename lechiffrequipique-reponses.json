@@ -100,5 +100,37 @@
  },
  "r31": {
   "RELANCE": "Les 3 messages, prêts à copier : ple07.github.io/factures-impayees Et si tu veux la machine complète, dis-moi ton métier."
+ },
+ "r32": {
+  "MOTIFS": [
+   [
+    "soldes?( .*)?",
+    "Voilà : ma-mascotte.github.io/affiche-soldes Tu écris ton nom, tu imprimes. Tu tiens quel genre de commerce ?"
+   ]
+  ]
+ },
+ "r33": {
+  "MOTIFS": [
+   [
+    "horaires?( .*)?",
+    "Voilà : ma-mascotte.github.io/panneau-horaires-ouverture Écris tes heures, le QR code se fait tout seul. Tu fermes à quelle heure, toi ?"
+   ]
+  ]
+ },
+ "m01": {
+  "MOTIFS": [
+   [
+    "(?!.*\\?)(?:(?:moi|je suis|c'est|c’est|un|une|mon metier) )*(?:boulang(?:er|ere|erie)|patiss(?:ier|iere|erie)|traiteur|restaurant|restaurateur|restauratrice|restauration|resto|cuisini(?:er|ere)|snack|burger|food ?truck|pizzeria|pizzaiolo|cafe|bar|brasserie|salon de the|hotel|hoteli(?:er|ere)|coiff(?:eur|euse|ure)|barbier|estheticien(?:ne)?|esthetique|beaute|onglerie|prothesiste ongulaire|maquilleuse|fleuriste|boutique|commercant(?:e)?|commerce|e-?shop|e-?commerce|vetements?|pret a porter|opticien(?:ne)?|immobilier|agent immobilier|agence immobiliere|garage|garagiste|mecanicien(?:ne)?|mecanique|auto[- ]?ecole|moni(?:teur|trice)|plomb(?:ier|iere|erie)|chauffagiste|electricien(?:ne)?|electricite|peintre|macon(?:nerie)?|photographe|photo|coach|forma(?:teur|trice|tion)|comptable)(?: [^ ]+){0,3}",
+    "Déjà prête, et gratuite : ma-mascotte.github.io Choisis ton métier, écris ton nom. Tu la veux aussi en vidéo, qui parle ?"
+   ]
+  ]
+ },
+ "r34": {
+  "MOTIFS": [
+   [
+    "(?:l')?applis?(?:cation)?( .*)?",
+    "Voilà : ma-mascotte.github.io/tchac Ajoute une facture, elle te dit qui relancer et écrit le message. On te doit combien, toi ?"
+   ]
+  ]
  }
 }
