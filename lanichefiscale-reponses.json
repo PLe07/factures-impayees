@@ -40,5 +40,14 @@
  },
  "n18": {
   "AUTOMATISATION": "Sur la note : la date, ton nom et ton adresse, le client, le détail, le prix, le total TVA comprise. Et garde le double. Tu en fais déjà ?"
+ },
+ "n19": {
+  "AUTOMATISATION": "Écris sur ton devis : « Somme versée à titre d’acompte, commande ferme. » Avec des arrhes, chacun peut renoncer. Tu fais signer comment ?"
+ },
+ "n20": {
+  "AUTOMATISATION": "Dans ton espace Urssaf, cherche « attestation de vigilance » et télécharge le PDF. À refaire tous les 6 mois. Tu as combien de clients pros ?"
+ },
+ "n21": {
+  "AUTOMATISATION": "Demande : 1) le prix par mois, 2) si tu peux exporter tes factures, 3) si ton logiciel s’y branche. Liste sur impots.gouv.fr. Tu factures avec quoi ?"
  }
 }
