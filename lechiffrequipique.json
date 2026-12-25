@@ -24,8 +24,8 @@
   "legende": "Franchise de TVA, la mention « art. 293 B » change au 1er janvier 2027. L'ancienne reste admise jusqu'au 30 juin 2028. Écris AUTOMATISATION. Créé avec l'IA. #autoentrepreneur #facture"
  },
  "2026-12-29": {
-  "num": "r14",
-  "legende": "Garde cette formule, elle repère tes factures en retard dans Excel ou Google Sheets. Écris AUTOMATISATION, je te l'envoie à copier. Créé avec l'IA. #excel #autoentrepreneur"
+  "num": "r35",
+  "legende": "Le plus dur à relancer, c'est celui que tu connais. Laisse Tchac le faire. Écris RELANCE, je t'envoie les lettres toutes prêtes. Créé avec l'IA. #artisan #facture"
  },
  "2026-12-30": {
   "num": "r11",
@@ -138,5 +138,9 @@
  "2027-01-26": {
   "num": "r04",
   "legende": "Quatre questions sur tes factures, compte tes oui. Deux ou plus, et Tchac peut relancer à ta place. Écris ton nombre de oui en commentaire. Créé avec l'IA. #artisan #facture"
+ },
+ "2027-01-27": {
+  "num": "r14",
+  "legende": "Garde cette formule, elle repère tes factures en retard dans Excel ou Google Sheets. Écris AUTOMATISATION, je te l'envoie à copier. Créé avec l'IA. #excel #autoentrepreneur"
  }
 }
