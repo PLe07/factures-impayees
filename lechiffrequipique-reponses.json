@@ -135,5 +135,14 @@
  },
  "r35": {
   "RELANCE": "Voilà : ple07.github.io/factures-impayees La relance 1 est polie, elle passe même avec un ami. C'est quoi ton métier ?"
+ },
+ "r50": {
+  "AUTOMATISATION": "À copier : « Le prix est de 1 450 €, tout compris. Je vous réserve quelle date ? » Puis silence. Tu fais quel métier ?"
+ },
+ "r51": {
+  "RELANCE": "Voilà : ple07.github.io/factures-impayees Envoie la relance 1 avant de répondre au nouveau devis. C'est quoi ton métier ?"
+ },
+ "r52": {
+  "AUTOMATISATION": "À copier : « Avec plaisir. Déplacement 40 €, puis 45 € de l'heure. Ça vous va ? » Mets tes prix à toi. Tu fais quel métier ?"
  }
 }
