@@ -60,20 +60,20 @@
   "legende": "Tu annules un chantier, et tu rends le double. C’est la règle des arrhes. Avec un acompte, la commande est ferme. Écris AUTOMATISATION pour la phrase à copier. Créé avec l’IA. #artisan #devis"
  },
  "2027-01-08": {
-  "num": "n20",
-  "legende": "Tous les 6 mois, ton client pro doit vérifier un papier. C’est ton attestation de vigilance, pour un contrat dès 5 000 € HT. Écris AUTOMATISATION pour le chemin exact. Créé avec l’IA. #autoentrepreneur #urssaf"
+  "num": "n28",
+  "legende": "Ton pote te doit 40 euros, et tu likes ses vacances. Une phrase suffit : un montant, un jour, zéro reproche. L’argent gênant, épisode 1. Abonne-toi pour la suite. Créé avec l’IA. #argent #amis"
  },
  "2027-01-09": {
-  "num": "n21",
-  "legende": "En 2027, ta facture PDF à un client pro ne suffira plus. Elle passera par une plateforme agréée, même en micro. Écris AUTOMATISATION pour les 3 questions à poser avant de choisir. Créé avec l’IA. #microentreprise #facture"
+  "num": "n29",
+  "legende": "Ils partagent l'addition, et toi tu as pris 1 salade. Ça se dit avant de commander, pas au moment de payer. L’argent gênant, épisode 2. Abonne-toi pour la suite. Créé avec l’IA. #argent #resto"
  },
  "2027-01-10": {
-  "num": "n22",
-  "legende": "Ton client te rembourse 200 €, et tu les déclares pour rien. Un achat payé au nom de ton client et remboursé au centime près ne compte pas dans ton chiffre d’affaires. Écris AUTOMATISATION pour la ligne à copier. Créé avec l’IA. #microentreprise #artisan"
+  "num": "n30",
+  "legende": "Ta tante veut un prix, et tu n'oses pas dire 80 euros. Annonce ton vrai prix, puis la remise que toi tu choisis. L’argent gênant, épisode 3. Abonne-toi pour la suite. Créé avec l’IA. #argent #famille"
  },
  "2027-01-11": {
-  "num": "n23",
-  "legende": "700 € d’achats, et tu ne peux rien déduire. En micro, un forfait remplace tes achats. S’ils le dépassent, compare avec le régime réel. Écris AUTOMATISATION pour le calcul. Créé avec l’IA. #microentreprise #artisan"
+  "num": "n31",
+  "legende": "Tu as avancé 6 billets, et tu n'oses rien réclamer. Un message chacun, son montant, une date. L’argent gênant, épisode 4. Abonne-toi pour la suite. Créé avec l’IA. #argent #amis"
  },
  "2027-01-12": {
   "num": "n24",
@@ -92,7 +92,19 @@
   "legende": "Tu as 1 impôt à payer, et pas une lettre pour te prévenir. C’est la CFE : l’avis est en ligne, à régler au plus tard le 15 décembre. La première année, tu déclares sans payer. Écris AUTOMATISATION pour les dates. Créé avec l’IA. #microentreprise #cfe"
  },
  "2027-01-16": {
-  "num": "n28",
-  "legende": "Ton pote te doit 40 euros, et tu likes ses vacances. Une phrase suffit : un montant, un jour, zéro reproche. L’argent gênant, épisode 1. Abonne-toi pour la suite. Créé avec l’IA. #argent #amis"
+  "num": "n20",
+  "legende": "Tous les 6 mois, ton client pro doit vérifier un papier. C’est ton attestation de vigilance, pour un contrat dès 5 000 € HT. Écris AUTOMATISATION pour le chemin exact. Créé avec l’IA. #autoentrepreneur #urssaf"
+ },
+ "2027-01-17": {
+  "num": "n21",
+  "legende": "En 2027, ta facture PDF à un client pro ne suffira plus. Elle passera par une plateforme agréée, même en micro. Écris AUTOMATISATION pour les 3 questions à poser avant de choisir. Créé avec l’IA. #microentreprise #facture"
+ },
+ "2027-01-18": {
+  "num": "n22",
+  "legende": "Ton client te rembourse 200 €, et tu les déclares pour rien. Un achat payé au nom de ton client et remboursé au centime près ne compte pas dans ton chiffre d’affaires. Écris AUTOMATISATION pour la ligne à copier. Créé avec l’IA. #microentreprise #artisan"
+ },
+ "2027-01-19": {
+  "num": "n23",
+  "legende": "700 € d’achats, et tu ne peux rien déduire. En micro, un forfait remplace tes achats. S’ils le dépassent, compare avec le régime réel. Écris AUTOMATISATION pour le calcul. Créé avec l’IA. #microentreprise #artisan"
  }
 }
