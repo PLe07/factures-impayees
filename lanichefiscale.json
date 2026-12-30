@@ -78,5 +78,17 @@
  "2027-01-12": {
   "num": "n24",
   "legende": "Ton client pro refuse ta facture, il manque 1 mot. Sous-traitant du bâtiment avec TVA ? Ta facture part sans TVA, avec la mention Autoliquidation. Écris AUTOMATISATION pour la ligne à copier. Créé avec l’IA. #batiment #artisan"
+ },
+ "2027-01-13": {
+  "num": "n25",
+  "legende": "2 heures de trop sur ta facture, et tu n’oses rien dire. N’efface rien : fais un avoir, avec le numéro de la facture corrigée. Écris AUTOMATISATION pour le modèle à copier. Créé avec l’IA. #artisan #facture"
+ },
+ "2027-01-14": {
+  "num": "n26",
+  "legende": "40 € de route, et tu n’oses pas les facturer. Montant d’exemple. Écris la route sur le devis, avant de partir. En micro, elle se déclare avec le reste. Écris AUTOMATISATION pour la ligne à copier. Créé avec l’IA. #artisan #devis"
+ },
+ "2027-01-15": {
+  "num": "n27",
+  "legende": "Tu as 1 impôt à payer, et pas une lettre pour te prévenir. C’est la CFE : l’avis est en ligne, à régler au plus tard le 15 décembre. La première année, tu déclares sans payer. Écris AUTOMATISATION pour les dates. Créé avec l’IA. #microentreprise #cfe"
  }
 }

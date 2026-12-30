@@ -58,5 +58,14 @@
  },
  "n24": {
   "AUTOMATISATION": "« Autoliquidation » : à écrire en bas, avec un prix HT et 0 € de TVA. Pas si tu es en franchise de TVA. Tu sous-traites souvent ?"
+ },
+ "n25": {
+  "AUTOMATISATION": "« Avoir n° … du …, sur la facture n° … : 2 h facturées en trop, − … €. » Numéro à la suite de tes factures. Ça t’est déjà arrivé ?"
+ },
+ "n26": {
+  "AUTOMATISATION": "« Déplacement : … km aller-retour, … €. » À mettre sur le devis, avant de partir. En micro, à déclarer aussi. Tu fais combien de km ?"
+ },
+ "n27": {
+  "AUTOMATISATION": "CFE : avis en ligne sur impots.gouv.fr, à payer au plus tard le 15/12. 1re année : déclaration 1447-C-SD avant fin décembre. Tu as démarré quand ?"
  }
 }
