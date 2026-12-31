@@ -1,8 +1,4 @@
 {
- "2026-12-23": {
-  "num": "r01",
-  "legende": "Il y a toujours une facture qu'on n'ose pas relancer. Laisse Tchac le faire à ta place. Écris RELANCE, je t'envoie les lettres toutes prêtes. Créé avec l'IA. #artisan #facture"
- },
  "2026-12-24": {
   "num": "r09",
   "legende": "Nouveau depuis le 19 décembre, entre commerçants, une facture non contestée peut se recouvrer sans juge. Écris RELANCE, je t'envoie les lettres. Créé avec l'IA. #facture #entrepreneur"
@@ -45,7 +41,7 @@
  },
  "2027-01-03": {
   "num": "r06",
-  "legende": "3 excuses de clients qui ne paient pas, et quoi leur répondre. Le virement est parti, la facture n'est jamais arrivée, le comptable est en vacances. Tu as eu laquelle ? Écris RELANCE, je t'envoie les lettres toutes prêtes. Créé avec l'IA. #artisan #facture"
+  "legende": "Il te doit 870 euros, et il a encore une excuse. Le virement est parti, la facture n'est jamais arrivée, le comptable est en vacances. Tu as eu laquelle ? Écris RELANCE, je t'envoie les lettres toutes prêtes. Créé avec l'IA. #artisan #facture"
  },
  "2027-01-04": {
   "num": "r12",
@@ -65,7 +61,7 @@
  },
  "2027-01-08": {
   "num": "r49",
-  "legende": "Ton client a dit « je réfléchis », il y a 3 semaines. Et s'il avait juste oublié ? Une question suffit. Abonne-toi pour la suite. Créé avec l'IA. #artisan #devis"
+  "legende": "Ton devis à 1 800 euros, il y réfléchit depuis 3 semaines. Et s'il avait juste oublié ? Une question suffit. Abonne-toi pour la suite. Créé avec l'IA. #artisan #devis"
  },
  "2027-01-09": {
   "num": "r18",
@@ -85,7 +81,7 @@
  },
  "2027-01-13": {
   "num": "r22",
-  "legende": "Ton client dit « trop cher », pose-lui 1 question. Garde-la pour ton prochain devis. Abonne-toi : la suite, c'est une machine qui relance tes clients. Créé avec l'IA. #artisan #devis"
+  "legende": "Ton devis à 950 euros, ton client a trouvé moins cher. Garde-la pour ton prochain devis. Abonne-toi : la suite, c'est une machine qui relance tes clients. Créé avec l'IA. #artisan #devis"
  },
  "2027-01-14": {
   "num": "r23",
