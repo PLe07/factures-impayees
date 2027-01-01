@@ -1,8 +1,4 @@
 {
- "2026-12-24": {
-  "num": "n05",
-  "legende": "Un numéro qui manque dans tes factures, ça se voit. Annule, ne supprime jamais. Écris AUTOMATISATION, je t’envoie la formule. Créé avec l’IA. #facture #autoentrepreneur"
- },
  "2026-12-25": {
   "num": "n06",
   "legende": "Le ticket s’efface, l’obligation reste. Une photo, un nom clair, et garde le papier. Écris AUTOMATISATION pour la façon de les nommer. Créé avec l’IA. #compta #artisan"
@@ -76,8 +72,8 @@
   "legende": "Tu as avancé 300 euros de billets, et tu n'oses rien réclamer. Un message chacun, son montant, une date. L’argent gênant, épisode 4. Abonne-toi pour la suite. Créé avec l’IA. #argent #amis"
  },
  "2027-01-12": {
-  "num": "n24",
-  "legende": "Ton client pro refuse ta facture, il manque 1 mot. Sous-traitant du bâtiment avec TVA ? Ta facture part sans TVA, avec la mention Autoliquidation. Écris AUTOMATISATION pour la ligne à copier. Créé avec l’IA. #batiment #artisan"
+  "num": "n32",
+  "legende": "Ton ami veut un logo à 300 euros, gratuit, et tu n'oses pas dire non. Montant d’exemple. Offre une taille précise, ou donne un prix. L’argent gênant, épisode 5. Abonne-toi pour la suite. Créé avec l’IA. #argent #amis"
  },
  "2027-01-13": {
   "num": "n25",
@@ -88,12 +84,12 @@
   "legende": "40 € de route, et tu n’oses pas les facturer. Montant d’exemple. Écris la route sur le devis, avant de partir. En micro, elle se déclare avec le reste. Écris AUTOMATISATION pour la ligne à copier. Créé avec l’IA. #artisan #devis"
  },
  "2027-01-15": {
-  "num": "n27",
-  "legende": "Tu as 1 impôt à payer, et pas une lettre pour te prévenir. C’est la CFE : l’avis est en ligne, à régler au plus tard le 15 décembre. La première année, tu déclares sans payer. Écris AUTOMATISATION pour les dates. Créé avec l’IA. #microentreprise #cfe"
+  "num": "n33",
+  "legende": "35 euros par tête pour l'anniversaire, et tu n'oses pas dire non. Montant d’exemple. Dis non au montant, pas à la fête. L’argent gênant, épisode 6. Abonne-toi pour la suite. Créé avec l’IA. #argent #anniversaire"
  },
  "2027-01-16": {
-  "num": "n20",
-  "legende": "Tous les 6 mois, ton client pro doit vérifier un papier. C’est ton attestation de vigilance, pour un contrat dès 5 000 € HT. Écris AUTOMATISATION pour le chemin exact. Créé avec l’IA. #autoentrepreneur #urssaf"
+  "num": "n34",
+  "legende": "Ton loyer coûte 500 euros, et il te paie en visibilité. Montant d’exemple. Une ligne suffit : ton prix, et la visibilité en plus. L’argent gênant, épisode 7. Abonne-toi pour la suite. Créé avec l’IA. #argent #freelance"
  },
  "2027-01-17": {
   "num": "n21",
@@ -106,5 +102,17 @@
  "2027-01-19": {
   "num": "n23",
   "legende": "700 € d’achats, et tu ne peux rien déduire. En micro, un forfait remplace tes achats. S’ils le dépassent, compare avec le régime réel. Écris AUTOMATISATION pour le calcul. Créé avec l’IA. #microentreprise #artisan"
+ },
+ "2027-01-20": {
+  "num": "n24",
+  "legende": "Ton client pro refuse ta facture, il manque 1 mot. Sous-traitant du bâtiment avec TVA ? Ta facture part sans TVA, avec la mention Autoliquidation. Écris AUTOMATISATION pour la ligne à copier. Créé avec l’IA. #batiment #artisan"
+ },
+ "2027-01-21": {
+  "num": "n27",
+  "legende": "Tu as 1 impôt à payer, et pas une lettre pour te prévenir. C’est la CFE : l’avis est en ligne, à régler au plus tard le 15 décembre. La première année, tu déclares sans payer. Écris AUTOMATISATION pour les dates. Créé avec l’IA. #microentreprise #cfe"
+ },
+ "2027-01-22": {
+  "num": "n20",
+  "legende": "Tous les 6 mois, ton client pro doit vérifier un papier. C’est ton attestation de vigilance, pour un contrat dès 5 000 € HT. Écris AUTOMATISATION pour le chemin exact. Créé avec l’IA. #autoentrepreneur #urssaf"
  }
 }

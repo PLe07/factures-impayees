@@ -1,8 +1,4 @@
 {
- "2026-12-24": {
-  "num": "r09",
-  "legende": "Nouveau depuis le 19 décembre, entre commerçants, une facture non contestée peut se recouvrer sans juge. Écris RELANCE, je t'envoie les lettres. Créé avec l'IA. #facture #entrepreneur"
- },
  "2026-12-25": {
   "num": "r03",
   "legende": "Deux lapins par semaine à 60 €, ça fait 480 € par mois (exemple). Un rappel la veille, un autre 2 h avant, et la place se libère à temps. Écris AUTOMATISATION. Créé avec l'IA. #artisan #coiffeur"
@@ -96,16 +92,16 @@
   "legende": "Jour 2, ma machine écrit à ton client, avec 3 choses interdites. Elle apprend la politesse. Abonne-toi pour voir le jour 3. Créé avec l'IA. #artisan #automatisation"
  },
  "2027-01-17": {
-  "num": "r26",
-  "legende": "Ta mise en demeure ne vaut rien sans 1 phrase. « Je vous mets en demeure de payer », avec le montant et une date, en recommandé. Écris RELANCE pour la lettre. Créé avec l'IA. #artisan #facture"
+  "num": "r55",
+  "legende": "Ton client ajoute 240 euros de prises, et tu n'oses rien facturer. Montant d'exemple. Le prix se dit avant de poser, pas après. Abonne-toi pour la suite. Créé avec l'IA. #artisan #electricien"
  },
  "2027-01-18": {
   "num": "r27",
   "legende": "Jour 3, le client a payé, est-ce que ma machine s'arrête ? Abonne-toi : la suite, je la filme en vrai, à l'écran. Créé avec l'IA. #artisan #automatisation"
  },
  "2027-01-19": {
-  "num": "r28",
-  "legende": "Urssaf, ta carte bancaire s'arrête à 999 €. Micro-entrepreneurs, depuis le 9 décembre 2026, plus de carte à partir de 1 000 €. Passe par le virement. Écris AUTOMATISATION. Créé avec l'IA. #autoentrepreneur #urssaf"
+  "num": "r56",
+  "legende": "Ton client t'appelle à 21 heures pour 100 euros, et tu décroches. Montant d'exemple. Un message automatique répond, et ta soirée reste à toi. Écris AUTOMATISATION, je t'envoie le message. Créé avec l'IA. #artisan #entrepreneur"
  },
  "2027-01-20": {
   "num": "r29",
@@ -120,8 +116,8 @@
   "legende": "3 clients te paient en retard, regarde ma machine leur écrire. Filmée à l'écran, avec des factures d'exemple. Tu la veux ? Écris RELANCE. Créé avec l'IA. #artisan #automatisation"
  },
  "2027-01-23": {
-  "num": "r02",
-  "legende": "Un client pro te paie en retard, il te doit 40 € de plus. C'est la loi, article L441-10. Écris RELANCE, je t'envoie le calculateur gratuit. Créé avec l'IA. #facture #artisan"
+  "num": "r57",
+  "legende": "Il te doit encore 600 euros, et tu n'oses pas réclamer. Montant d'exemple. Payer en 3 fois, d'accord, mais avec 3 dates écrites. Abonne-toi pour la suite. Créé avec l'IA. #artisan #facture"
  },
  "2027-01-24": {
   "num": "r05",
@@ -162,5 +158,17 @@
  "2027-02-02": {
   "num": "r21",
   "legende": "Ta facture impayée a une date limite, 2 ans pour un particulier. Entre pros, c'est 5 ans en général. Une relance ne l'arrête pas. Écris RELANCE. Créé avec l'IA. #artisan #facture"
+ },
+ "2027-02-03": {
+  "num": "r26",
+  "legende": "Ta mise en demeure ne vaut rien sans 1 phrase. « Je vous mets en demeure de payer », avec le montant et une date, en recommandé. Écris RELANCE pour la lettre. Créé avec l'IA. #artisan #facture"
+ },
+ "2027-02-04": {
+  "num": "r28",
+  "legende": "Urssaf, ta carte bancaire s'arrête à 999 €. Micro-entrepreneurs, depuis le 9 décembre 2026, plus de carte à partir de 1 000 €. Passe par le virement. Écris AUTOMATISATION. Créé avec l'IA. #autoentrepreneur #urssaf"
+ },
+ "2027-02-05": {
+  "num": "r02",
+  "legende": "Un client pro te paie en retard, il te doit 40 € de plus. C'est la loi, article L441-10. Écris RELANCE, je t'envoie le calculateur gratuit. Créé avec l'IA. #facture #artisan"
  }
 }
